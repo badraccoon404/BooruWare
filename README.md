@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/icon.svg" width="110" alt="BooruWare logo">
+  <img src="icon.svg" width="110" alt="BooruWare logo">
 </p>
 
 <h1 align="center">BooruWare</h1>
@@ -14,6 +14,7 @@
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-8a6bff" alt="Windows 10 and 11">
   <img src="https://img.shields.io/badge/price-free-4fd08a" alt="Free">
   <a href="https://throne.com/badraccoon404"><img src="https://img.shields.io/badge/support-Throne-ff5f8f" alt="Support on Throne"></a>
+  <a href="https://github.com/badraccoon404/BooruWare-Android/releases/latest"><img src="https://img.shields.io/github/v/release/badraccoon404/BooruWare-Android?label=android%20app&color=4fd08a" alt="Android app"></a>
 </p>
 
 > [!WARNING]
@@ -68,9 +69,9 @@ BooruWare has two parts. You switch between them at the top of the sidebar:
 - **Your own non-booru files** can be added too.
 
 **✨ And also**
-- **📱 Phone access** over your own home Wi-Fi, with a password, HTTPS and a QR code. Phones can **only browse**, never download or delete.
+- **📱 Phone access** over your own home Wi-Fi, with a password, HTTPS and a QR code, in the browser or in the **[Android app](https://github.com/badraccoon404/BooruWare-Android/releases/latest)**. Phones can **only browse**, never download or delete.
 - **🎨 Themes:** Dark, Light, Same as device, and the site themes **Rule34**, **e621** and **Gelbooru**.
-- **🧩 Addons** such as **Goon Controller**.
+- **🧩 Addons** such as **Goon Controller**, now with optional **subliminals** (spiral overlay and flashes).
 - **🪟 Its own window**, so no web browser is needed. It runs quietly in the tray.
 - **🔄 One-click updates**, a **quickstart guide** and a built-in **help and troubleshooting** page.
 
@@ -207,7 +208,7 @@ The helper only reads your favorites pages and saves a list of numbers. It does 
 
 ## Browsing and searching
 
-Switch to **Browser** and type tags in the search box at the top. Suggestions appear as you type, coloured by type.
+Switch to **Browser** and type tags in the search box in the sidebar, right above **Tags** (at the top of the screen on phones). Suggestions appear as you type, coloured by type.
 
 | Type this | To get |
 |---|---|
@@ -225,6 +226,7 @@ Switch to **Browser** and type tags in the search box at the top. Suggestions ap
 
 - The **G S Q E** buttons show or hide ratings, and the **Sites** list in the sidebar shows or hides sites. <kbd>Ctrl</kbd>+click or right-click one to show only that one.
 - Click a picture to open it. <kbd>&larr;</kbd> <kbd>&rarr;</kbd> go to the previous / next one, <kbd>F</kbd> makes it a favorite, <kbd>Esc</kbd> closes it.
+- **Zoom:** click the picture or use the mouse wheel, and drag to move around. Click again (or press <kbd>0</kbd>) to zoom out. On phones and tablets: pinch, drag with one finger, double-tap to zoom in, and tap once to zoom out.
 - Optional: add folders with **your own pictures and videos** in *Settings &rarr; Library &rarr; Your own files*. They show up as **Local files**.
 
 ---
@@ -261,6 +263,16 @@ Browse your library on your phone or tablet, over your **own home Wi-Fi**:
 - The connection is **encrypted (HTTPS)** by default and every device needs the password.
 - It only works inside your home network. BooruWare is never reachable from the internet.
 
+### 📱 The Android app (optional)
+
+Instead of the browser you can use the **[BooruWare app for Android](https://github.com/badraccoon404/BooruWare-Android/releases/latest)**. It finds your PC on the Wi-Fi by itself, remembers it (also when its address changes), stays signed in and has no certificate warnings.
+
+1. On the phone, open the [**latest app release**](https://github.com/badraccoon404/BooruWare-Android/releases/latest) (or scan the QR code in *Settings &rarr; Phone & devices* on the PC) and download **`BooruWare-1.0.x.apk`** under *Assets*.
+2. Open it and allow installing from your browser when Android asks. Updates install the same way, over the old version.
+3. Open the app and tap your PC. The first time it shows a **pairing code**: check that BooruWare on the PC shows the same code in *Settings &rarr; Phone & devices*, then tap **Codes match**.
+
+The app follows the same rules as the browser: phones can only browse.
+
 > [!IMPORTANT]
 > Only use phone access on your own private home network, never on public or shared Wi-Fi. Anyone you give your password to can see your library.
 
@@ -288,12 +300,17 @@ Untick **Encrypt the connection (HTTPS)** in *Settings &rarr; Phone & devices* o
 
 **🧩 Addons** add extra features without cluttering the plain program. Switch them on in *Settings &rarr; Addons*. With one addon on, its button sits in the top bar; with several, they're grouped under **&#8943;**.
 
-**🔥 Goon Controller** (included) runs timed sessions with content from a folder, tags or sites:
+**🔥 Goon Controller** (included) runs timed sessions with content from a folder, tags, sites or GoonController packs:
 
 - **Session types:** popups all over the screen, a full-screen slideshow, or one chosen video.
 - **Modes:** Calm, Normal, Spicy, Intense or Custom, plus a timer.
 - **Narrators:** your own audio, start and goodbye sequences, timed clips, text popups.
+- **Packs:** use your GoonController packs (popups, wallpapers, sounds, start and goodbye pictures) straight from their folders. Add as many pack folders as you like in *Settings &rarr; Goon Controller*.
 - **Panic:** <kbd>Esc</kbd> ends everything at once, always.
+- **🌀 Subliminals** (optional): a hypnotic spiral over the session, plus quick text and picture flashes with a click, finger snap or your own sound. Packs go in `data\addons\goon-controller\Subliminals\<pack name>\`.
+
+> [!CAUTION]
+> Don't use subliminals if you, or anyone watching, has epilepsy or has ever had a seizure from flashing lights or patterns. Flashes never come faster than 2 per second.
 
 > [!NOTE]
 > After every **completed** session (the timer reaches zero and the goodbye has finished), Goon Controller opens my support page on Throne in your browser. It never opens when you end a session early or use panic. You can switch this off in the session window, under *Session*.
