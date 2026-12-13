@@ -35,6 +35,7 @@
 - [Browsing and searching](#browsing-and-searching)
 - [Folders, sharing and deleting](#folders-sharing-and-deleting)
 - [Phone and other devices](#phone-and-other-devices)
+- [Encryption](#encryption)
 - [Themes and addons](#themes-and-addons)
 - [Where your data lives](#where-your-data-lives)
 - [Updating](#updating)
@@ -105,8 +106,8 @@ BooruWare has two parts. You switch between them at the top of the sidebar:
    *This stops Windows from showing a security warning every time you start the program.*
 3. **Extract** the zip into a folder of your choice, for example `D:\Programs\BooruWare`.
    *Don't run it from inside the zip, and avoid `C:\Program Files`. BooruWare needs to be able to update its own files and keep its `data` folder.*
-4. Double-click **`BooruWare.vbs`**. The very first start can take up to a minute, while BooruWare prepares itself and downloads the parts for its window from Microsoft. That only happens once.
-5. **Create a password.** It protects BooruWare, also on this PC. Tick *Remember this device* so you don't have to type it every time.
+4. Double-click **`BooruWare.vbs`**. The very first start can take up to a minute, while BooruWare prepares itself and downloads the parts for its window from Microsoft. That only happens once. It also makes **`BooruWare.exe`** in the folder (replacing `BooruWare.vbs`) and adds BooruWare to the Start menu, so from then on you can start it like any other program and pin it to the taskbar.
+5. **Create a password.** It protects BooruWare, also on this PC. Don't want to type it every time? Switch on *Remember this device* in *Settings &rarr; Password & sign-in* and choose for how many days.
 6. Confirm that you are 18 or older. The **quickstart guide** then walks you through the rest, and you can open it again any time with the **?** button. There's also **`QUICK START.txt`** in the folder.
 
 <details>
@@ -294,6 +295,21 @@ Untick **Encrypt the connection (HTTPS)** in *Settings &rarr; Phone & devices* o
 
 ---
 
+## Encryption
+
+Keep your downloads private: in *Settings &rarr; Privacy & encryption* (on the PC), tick **Enable encryption**.
+
+- 🔒 **New downloads are encrypted** with your BooruWare password as soon as they finish, with scrambled file names. Thumbnails, tag lists, favorites, folders and unticked posts are encrypted too. Folder names stay as they are.
+- **Encrypt existing downloads** encrypts what you already have, in the background. **Decrypt all downloads** turns everything back into normal files and switches encryption off.
+- Encrypted files **only open in BooruWare**. Inside BooruWare everything works as before, also on phones and in Goon Controller, and videos can still be skipped through.
+- With encryption on, BooruWare **asks for your password every time it starts**. **Lock** in the top bar on the PC locks it again for every device.
+- 🗝️ **Recovery key:** if you forget your password, it lets you back in (*Forgot your password?* on the sign-in page). Keep it somewhere safe, away from the PC.
+
+> [!WARNING]
+> Without your password or your recovery key, encrypted downloads can **never** be opened again, by anyone.
+
+---
+
 ## Themes and addons
 
 **🎨 Themes:** press the theme button in the top bar (or *Settings &rarr; Display*) and pick **Dark**, **Light**, **Same as device**, or one of the site themes: **Rule34**, **e621** or **Gelbooru**, each with its own little icon.
@@ -321,7 +337,8 @@ Untick **Encrypt the connection (HTTPS)** in *Settings &rarr; Phone & devices* o
 
 ```
 BooruWare\
-+-- BooruWare.vbs                 <- start BooruWare
++-- BooruWare.vbs                 <- start BooruWare the first time (then replaced by BooruWare.exe)
++-- BooruWare.exe                 <- start BooruWare (made on the first start)
 +-- BooruWare (debug).bat         <- the same, with a console window for errors
 +-- QUICK START.txt  READ ME.txt  <- the guides
 +-- engine\  web\  addons\        <- the program itself (replaced by updates)
@@ -336,6 +353,7 @@ BooruWare\
     +-- accounts.json             <- site accounts (API keys encrypted)
     +-- fetch-skips.json          <- the posts you unticked in Preview
     +-- auth.json                 <- your password (stored scrambled, never as plain text)
+    +-- vault.json                <- the encryption key, locked with your password and recovery key
     +-- thumbs\  cache\           <- thumbnails (made automatically, safe to delete)
     +-- webview2\                 <- the window parts from Microsoft
     +-- addons\                   <- addon settings and your narrator files
@@ -344,7 +362,7 @@ BooruWare\
 
 - **💾 Back up** everything by copying the `data` folder.
 - **Duplicates** are skipped: a post you already have in a folder is never downloaded twice.
-- **Forgot your password?** Exit BooruWare (tray icon &rarr; **Exit**), delete `data\auth.json` and start again. You'll be asked for a new one, and favorites and folders are kept.
+- **Forgot your password?** On the sign-in page, choose **Forgot your password?** and enter your **recovery key**. You set a new password and keep everything. BooruWare shows the recovery key once after your first sign-in, and you can see it again in *Settings &rarr; Privacy & encryption*.
 
 ---
 
@@ -386,6 +404,7 @@ Still stuck? [Open an issue](https://github.com/badraccoon404/BooruWare/issues) 
 - **No tracking, no ads, no accounts with me.** BooruWare only connects to the sites you choose, to GitHub to check for updates, and once to Microsoft for its window parts.
 - **Everything stays on your PC:** your files, favorites, folders, settings, accounts and logs.
 - **🔒 Encrypted API keys,** locked to your Windows account and never shown to the page or phones.
+- **🔒 Optional encryption** of all your downloads with your password (AES-256), with a recovery key.
 - **🔑 Password protected,** also on the PC itself. The password is stored scrambled (PBKDF2), and too many wrong tries lock that device out for a while.
 - **📱 Phone access is off by default.** When you switch it on, it only works on your private home network, with your password, and phones can only browse.
 - **🛡️ Safety filter:** content involving minors is always blocked on every site, in searches, suggestions, previews and downloads. It can't be turned off.

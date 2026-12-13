@@ -1,0 +1,201 @@
+<!doctype html>
+<!-- BooruWare - Copyright (c) 2026 Badraccoon404 (badraccoon404@gmail.com). All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BooruWare · Locked</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { overflow: auto; }
+  .lock-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+  .lock-card { width: min(400px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 30px 28px 26px;
+    box-shadow: 0 30px 80px var(--shadow); text-align: center; }
+  .lock-card img { width: 56px; height: 56px; margin-bottom: 10px; }
+  .lock-card h1 { font-size: 21px; margin: 0 0 6px; font-weight: 600; }
+  .lock-card h1 b { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; color: transparent; }
+  .lock-card p { color: var(--muted); margin: 0 0 18px; font-size: 13.5px; }
+  .lock-card input[type=password], .lock-card input[type=text] { width: 100%; height: 46px; border-radius: 11px; border: 1px solid var(--line); background: var(--panel2);
+    padding: 0 14px; outline: none; font-size: 16px; margin-bottom: 10px; }
+  .lock-card input[type=password]:focus, .lock-card input[type=text]:focus { border-color: var(--focus-line); background: var(--focus-bg); }
+  #rkey { font-family: Consolas, "Cascadia Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+  .lock-link { display: inline-block; margin-top: 14px; font-size: 13px; color: var(--accent); background: none; border: 0; cursor: pointer; width: auto !important; height: auto !important; }
+  .rec-show { font: 600 19px/1.4 Consolas, "Cascadia Mono", monospace; letter-spacing: .05em; background: var(--panel2); border: 1px dashed var(--accent);
+    border-radius: 12px; padding: 14px 10px; margin: 4px 0 12px; word-break: break-all; color: var(--strong, var(--text)); user-select: all; }
+  .rec-row { display: flex; gap: 8px; margin-bottom: 10px; } .rec-row button { flex: 1; height: 40px !important; font-size: 14px !important; }
+  .enc-note { font-size: 12.5px !important; color: var(--soft-text) !important; background: var(--panel2); border-radius: 10px; padding: 8px 10px; margin: -6px 0 14px !important; }
+  .lock-card label { display: flex; align-items: center; gap: 10px; justify-content: flex-start; margin: 6px 2px 16px; color: var(--soft-text); cursor: pointer; text-align: left; font-size: 13.5px; }
+  .lock-card label input { accent-color: var(--accent); width: 17px; height: 17px; flex: none; }
+  .lock-card button { width: 100%; height: 46px; font-size: 15px; }
+  .lock-msg { min-height: 20px; margin-top: 12px; font-size: 13px; color: var(--danger-text); }
+  /* show / hide the password (the eye) */
+  .pw-wrap { position: relative; margin-bottom: 10px; }
+  .pw-wrap.hidden { display: none; }
+  .pw-wrap input { margin-bottom: 0 !important; padding-right: 46px !important; }
+  .pw-wrap input::-ms-reveal, .pw-wrap input::-ms-clear { display: none; }
+  .lock-card .pw-eye { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); width: 36px !important; height: 36px !important;
+    display: grid; place-items: center; background: none; border: 0; border-radius: 8px; color: var(--faint); cursor: pointer; padding: 0; }
+  .lock-card .pw-eye:hover { color: var(--text); background: var(--panel3); }
+  .pw-eye svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .pw-eye .off { display: none; } .pw-eye.on .on { display: none; } .pw-eye.on .off { display: inline; }
+  .lock-foot { margin-top: 18px; font-size: 11.5px; color: var(--faint); }
+</style>
+</head>
+<body>
+<script>try { var bbt = localStorage.getItem('bb-theme'); if (bbt) bbt.split(' ').forEach(function (c) { if (c && c !== 'dark') document.body.classList.add(c); }); } catch (e) {}</script>
+<div class="lock-wrap">
+  <form class="lock-card" id="form" autocomplete="off">
+    <img src="icon.svg" alt="">
+    <h1>Booru<b>Ware</b></h1>
+    <p id="intro">Enter your password to continue.</p>
+    <p class="enc-note hidden" id="encNote">🔒 Your downloads are encrypted, so BooruWare needs the password once every time it starts.</p>
+    <input type="text" id="rkey" placeholder="Recovery key: XXXX-XXXX-XXXX-…" autocomplete="off" spellcheck="false" class="hidden">
+    <div class="pw-wrap"><input type="password" id="pw" placeholder="Password" autocomplete="current-password" required><button type="button" class="pw-eye" tabindex="-1" title="Show password"><svg class="on" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+    <div class="pw-wrap hidden" id="pw2Wrap"><input type="password" id="pw2" placeholder="Type it again" autocomplete="new-password"><button type="button" class="pw-eye" tabindex="-1" title="Show password"><svg class="on" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+    <label id="rememberRow" class="hidden"><input type="checkbox" id="remember"> <span id="rememberText">Remember this device for 60 days</span></label>
+    <button class="big-btn" id="go" type="submit">Unlock</button>
+    <div class="lock-msg" id="msg"></div>
+    <button type="button" class="lock-link hidden" id="forgot">Forgot your password? Use your recovery key</button>
+    <div id="recPanel" class="hidden">
+      <div class="rec-show" id="recKey"></div>
+      <div class="rec-row"><button type="button" class="btn" id="recCopy">Copy</button><button type="button" class="btn" id="recSave">Save as a text file</button></div>
+      <button type="button" class="big-btn" id="recDone">I've saved it, continue</button>
+    </div>
+    <div class="lock-foot">© 2026 Badraccoon404</div>
+  </form>
+</div>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+let mode = 'login', lockTimer = 0, st = null;
+const post = (u, b) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-BB': '1' }, body: JSON.stringify(b) }).then(r => r.json());
+const hide = (sel, on) => $(sel).classList.toggle('hidden', on);
+
+function showLock(sec) {
+  clearInterval(lockTimer);
+  const btn = $('#go');
+  const tick = () => {
+    if (sec <= 0) { clearInterval(lockTimer); btn.disabled = false; $('#msg').textContent = ''; return; }
+    btn.disabled = true;
+    $('#msg').textContent = `Too many wrong tries. Wait ${sec} s.`;
+    sec--;
+  };
+  tick(); lockTimer = setInterval(tick, 1000);
+}
+
+// forgot the password: the recovery key (shown in Settings › Privacy & encryption) opens BooruWare and sets a new password
+function recoverMode() {
+  mode = 'recover';
+  $('#intro').innerHTML = 'Enter your <b>recovery key</b> and choose a new password.<br>Your favorites, folders and downloads stay as they are.';
+  hide('#rkey', false); hide('#pw2Wrap', false); hide('#forgot', true); hide('#pw', false); showRemember(); hide('#go', false);
+  $('#pw').placeholder = 'New password (at least 4 characters)'; $('#pw').autocomplete = 'new-password'; $('#pw').value = '';
+  $('#go').textContent = 'Set new password';
+  $('#msg').textContent = '';
+  $('#rkey').focus();
+}
+$('#forgot').onclick = recoverMode;
+
+// the recovery key is shown once on this PC (after the first sign-in, or when a password is first made)
+function showRecovery(key) {
+  mode = 'shown';
+  $('#intro').innerHTML = '<b>Your recovery key.</b> If you ever forget your password, this key lets you back in. Write it down or save it somewhere safe, away from this PC. Anyone who has it can open your BooruWare.';
+  ['#rkey', '#pw', '#pw2Wrap', '#rememberRow', '#go', '#forgot', '#encNote'].forEach(x => hide(x, true));
+  $('#pw').parentElement.classList.add('hidden');
+  $('#recKey').textContent = key;
+  hide('#recPanel', false);
+  $('#recCopy').onclick = () => { navigator.clipboard.writeText(key).then(() => { $('#msg').style.color = 'var(--muted)'; $('#msg').textContent = 'Copied.'; }).catch(() => { }); };
+  $('#recSave').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['BooruWare recovery key\r\n\r\n' + key + '\r\n\r\nUse it on the sign-in page (Forgot your password?) to set a new password.\r\nKeep it somewhere safe: anyone who has it can open your BooruWare.\r\n'], { type: 'text/plain' }));
+    a.download = 'BooruWare recovery key.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  $('#recDone').onclick = async () => { try { await post('/api/vault/seen', {}); } catch { } location.replace('/'); };
+}
+
+// "Remember this device" is only offered when it's switched on in Settings › Password & sign-in (for the days chosen there)
+function showRemember() {
+  const d = st && st.rememberDays > 0 ? st.rememberDays : 0;
+  hide('#rememberRow', !d);
+  if (d) $('#rememberText').textContent = `Remember this device for ${d} day${d === 1 ? '' : 's'}`;
+}
+
+(async function () {
+  try { st = await fetch('/api/auth/status', { cache: 'no-store' }).then(r => r.json()); }
+  catch { $('#msg').textContent = 'BooruWare is not reachable. Is it running on the PC?'; return; }
+  if (st.signedIn) { location.replace('/'); return; }
+  if (st.encrypted) hide('#encNote', false);
+  showRemember();
+  if (st.recovery) hide('#forgot', false);
+  if (!st.hasPassword) {
+    if (!st.local) {
+      $('#intro').textContent = 'No password has been set yet. Open BooruWare on the PC first and create one there.';
+      ['#pw', '#rememberRow', '#go', '#forgot'].forEach(x => hide(x, true));
+      $('#pw').parentElement.classList.add('hidden');
+      return;
+    }
+    if (st.encrypted) { recoverMode(); return; }      // encrypted downloads: only the recovery key can set a new password
+    mode = 'setup';
+    $('#intro').innerHTML = 'Welcome! Create a password to protect BooruWare.<br>You will need it to open BooruWare, also on this PC.';
+    $('#pw').placeholder = 'New password (at least 4 characters)';
+    $('#pw').autocomplete = 'new-password';
+    hide('#pw2Wrap', false); hide('#forgot', true);
+    $('#go').textContent = 'Create password';
+  }
+  if (st.lock > 0) showLock(st.lock);
+  $('#pw').focus();
+})();
+
+// the eye: show or hide what you typed
+document.querySelectorAll('.pw-eye').forEach(b => b.onclick = () => {
+  const inp = b.parentElement.querySelector('input'), show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  b.classList.toggle('on', show); b.title = show ? 'Hide password' : 'Show password';
+  inp.focus(); const n = inp.value.length; try { inp.setSelectionRange(n, n); } catch { }
+});
+// Enter signs in (from any field), without waiting for the browser's own suggestions
+let busy = false;
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.isComposing) return;
+  if (mode === 'shown') { e.preventDefault(); $('#recDone').click(); return; }
+  if (e.target && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') { e.preventDefault(); submit(); }
+});
+$('#form').addEventListener('submit', e => { e.preventDefault(); submit(); });
+async function submit() {
+  if (mode === 'shown' || busy || $('#go').disabled) return;
+  const pw = $('#pw').value, remember = $('#remember').checked;
+  $('#msg').style.color = ''; $('#msg').textContent = '';
+  if (mode === 'setup' || mode === 'recover') {
+    if (pw.length < 4) { $('#msg').textContent = 'Use at least 4 characters.'; return; }
+    if (pw !== $('#pw2').value) { $('#msg').textContent = 'The two passwords are not the same.'; return; }
+  }
+  if (mode === 'recover' && $('#rkey').value.replace(/[^A-Za-z0-9]/g, '').length < 24) { $('#msg').textContent = 'The recovery key has 24 letters and numbers.'; return; }
+  busy = true;
+  const label = $('#go').textContent;
+  $('#go').disabled = true;
+  $('#go').textContent = mode === 'setup' ? 'Creating…' : mode === 'recover' ? 'Setting new password…' : 'Unlocking…';
+  try {
+    const url = mode === 'setup' ? '/api/auth/setup' : mode === 'recover' ? '/api/auth/recover' : '/api/auth/login';
+    const r = await post(url, mode === 'recover' ? { key: $('#rkey').value, password: pw, remember } : { password: pw, remember });
+    if (r.ok) {
+      if (r.recoveryKey) { busy = false; showRecovery(r.recoveryKey); return; }
+      $('#go').textContent = 'Opening…';
+      location.replace('/'); return;
+    }
+    busy = false; $('#go').textContent = label;
+    $('#go').disabled = false;
+    if (r.useRecovery) { recoverMode(); $('#msg').textContent = r.error || ''; return; }
+    if (r.lock > 0) showLock(r.lock);
+    else $('#msg').textContent = r.error || 'Wrong password.';
+    $('#pw').select();
+  } catch {
+    busy = false; $('#go').textContent = label;
+    $('#go').disabled = false;
+    $('#msg').textContent = 'Could not reach BooruWare.';
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+BooruWare v1.1  (BooruBrowser + BooruFetcher in one program)
+Copyright (c) 2026 Badraccoon404 (badraccoon404@gmail.com). All rights reserved.
+
+WHAT IS BOORUWARE
+  One program with two parts. Switch between them at the top of the sidebar:
+  - Fetcher: downloads posts from booru sites (Danbooru, Gelbooru, Rule34,
+    e621, Hypnohub, Safebooru, Realbooru, Censored Booru, Yande.re,
+    Konachan) together with all their tags.
+  - Browser: search, favorite and sort what you downloaded into your own
+    folders, like being on the site but offline. Also on your phone.
+  It runs in its own window; no web browser needed. Windows 10 or 11.
+
+NEW HERE?
+  Read "QUICK START.txt" first. It takes you from unzipping to your first
+  download in a few minutes.
+
+HELP
+  Press the ? button in the top bar (or Settings > Help) for the quickstart
+  guide, all search tricks, and troubleshooting tips for common problems.
+
+START
+  Double-click "BooruWare.vbs". The first start takes a little longer: BooruWare
+  prepares itself and fetches the parts for its window from Microsoft (once).
+  It also makes "BooruWare.exe" in its folder (BooruWare.vbs is then removed,
+  it isn't needed any more) and adds BooruWare to the Start menu. From then on
+  start it with BooruWare.exe or from Start, and pin it to the taskbar
+  (right-click its taskbar button > Pin to taskbar).
+  If BooruBrowser or BooruFetcher is on this PC, BooruWare offers to bring their
+  data over: folders, favorites, password, phone access, addons and thumbnails
+  from BooruBrowser; site accounts, API keys, blacklists and options from
+  BooruFetcher. Their own folders are only read, never changed. Your downloads
+  stay where they are.
+  Otherwise you are asked to create a password. It protects BooruWare on this PC
+  too. Don't want to type it every time? Settings > Password & sign-in >
+  Remember this device: choose for how many days (it's off at first).
+
+  If nothing opens, double-click "BooruWare (debug).bat" instead; its window
+  shows what went wrong (also saved in data\log.txt).
+
+DOWNLOADING (PC only)
+  Switch the top of the sidebar from "Browser" to "Fetcher" (or right-click the
+  tray icon > Download). The Fetcher's sidebar has the Download page, Site
+  accounts, your collection folders ("Save into") and the running download.
+  - Pick a site, type a tag and press Enter. Suggestions show up while you
+    type; the tag colour shows its type (artist, character, copyright...).
+    A dashed outline means the site has no tag with that name.
+  - Choose ratings, file types and how many, and a folder under "Save into"
+    (+ New makes a folder per artist, character or theme). Without a folder
+    of your own, downloads go into "Downloads" next to the program.
+  - The big number shows exactly how many files will be downloaded (posts you
+    already have, unticked posts and filtered posts are left out).
+  - Press Download. New files show up in the library when it's done.
+  - "Preview" shows what the search would download, as a grid. Click a post
+    to untick it: it turns grey with a red cross and is not downloaded. Click
+    again to tick it. Unticked posts are remembered for that search (same site
+    and tags), also for a normal Download. The preview's Download button gets
+    the whole search except the unticked posts (and what you already have).
+  - "Estimate size" tells how many new files and how much space first.
+  - Several files download at the same time (Options > Files at once, 3 by
+    default), while the next page of results is already being read.
+  - "Repair tags" fills in missing tags and tag types for older downloads.
+  - "My favorites" gets your favorites (add your username or user ID in
+    Settings > Site accounts). For Rule34 and Gelbooru use "Saved pages /
+    links" with the browser helper.
+  - Gelbooru and Rule34 need an API key: Fetcher > Site accounts explains
+    where to find it for every site. Press Save, then Test. Dots in the box
+    mean a key is saved. API keys are stored encrypted, so they
+    only work for your Windows account on this PC.
+  - Content involving minors is always filtered out on every site. That
+    can't be turned off.
+  - Shared folders: right-click one of your folders in the Browser > Share
+    folder... saves a small .bwlist file (a list of the posts, with
+    subfolders) to your Downloads. A friend loads it in Fetcher > Shared
+    folder and presses Download: the posts are downloaded into a folder with
+    the same name and put in a Browser folder of that name. Posts they already
+    have are only added to the folder. Your own (non-booru) files can't be
+    shared.
+  Phones and other devices can only browse; downloading, deleting and the
+  site accounts only work on the PC itself.
+
+THE TRAY ICON
+  BooruWare keeps running in the system tray (by the clock) when you close
+  its window, so phones can keep using it.
+  - Click the icon: open the window again.
+  - Right-click > Exit BooruWare: close it completely.
+
+PHONES AND OTHER DEVICES (Settings > Phone & devices)
+  - Switch "Allow phones and other devices" on. Read the warning, tick
+    "I understand", and press Yes when Windows asks for permission.
+  - Scan the QR code with your phone (same Wi-Fi as the PC) or type the address.
+  - Or use the BooruWare app for Android: it finds the PC by itself, stays
+    signed in and has no certificate warnings. Get it from
+    https://github.com/badraccoon404/BooruWare-Android/releases/latest
+    (or scan the app's QR code in Settings > Phone & devices). The first time,
+    check that the app shows the same pairing code as that settings page.
+  - The first time the phone warns "connection is not private". That is expected:
+    tap Advanced > Continue. To get rid of the warning for good, follow
+    "Remove the security warning on your phone" in the same settings page.
+  - Only use this on your own private home network.
+  - Phones can browse, search, favorite and sort into folders, but deleting
+    files only works on the PC itself.
+  - On the phone: tap a picture to open it, swipe left/right for next/previous,
+    swipe down to close, press and hold a thumbnail to select it.
+  - Troubleshooting tips (network set to Private, VPN "Allow LAN", etc.) are in
+    the same settings page.
+
+COMING FROM BOORUBROWSER OR BOORUFETCHER
+  BooruWare replaces both. On the first start it offers to bring their data
+  over (BooruFetcher's accounts can also be brought over later, in
+  Fetcher > Site accounts). Their folders are only read,
+  never changed, and your downloads stay where they are. When everything
+  works you can keep the old programs as a backup or remove them.
+  BooruBrowser and BooruWare use the same ports, so they can't run at the
+  same time; BooruWare offers to close BooruBrowser.
+
+GOOD TO KNOW
+  - Your downloads are read where they are. Nothing is copied, moved or changed.
+  - Organize with your own Folders (sidebar, + button). A picture can sit in any
+    number of folders. Drag pictures onto a folder or onto Favorites.
+  - Deleting (PC only): select pictures, press the small bin icon at the far
+    right of the selection bar (or right-click > Delete). Files go to the
+    Windows Recycle Bin. The tag files in "image tags" are left alone.
+  - Ratings: the G S Q E buttons at the top show/hide ratings. Ctrl+click or
+    right-click one to show only that rating; right-click again to show all.
+  - Sites: the Sites list in the sidebar shows/hides each site (Danbooru,
+    Gelbooru, Rule34, e621, Hypnohub, Local files). Ctrl+click or right-click
+    one to show only that site; right-click again to show all.
+  - Themes: the theme button at the top (moon, sun, leaf...) or Settings >
+    Display: Dark, Light, Same as device, Rule34, e621 and Gelbooru.
+  - Your folders, favorites, settings and site accounts are saved in the
+    "data" folder. Copy it somewhere to make a backup.
+
+ADDONS (Settings > Addons)
+  Addons add extra features and are off until you switch them on. When an addon
+  is off it isn't loaded at all. Only use addons you made yourself or trust.
+
+  With one addon on, its button sits in the top bar. With several, their buttons
+  are grouped under one "..." button.
+
+  Goon Controller (first addon): press the flame button in the top bar.
+  Choose the content (a BooruWare folder, a tag search or sites), a mode
+  (Calm, Normal, Spicy, Intense, Custom), a session length and a narrator.
+  Session types: Popups (pictures and videos pop up everywhere), Slideshow (one
+  at a time, full screen) and Video (one video you pick plays the whole time).
+  During a session: Space = pause, M = mute narrator, Esc = end at once.
+  After a completed session (the timer reaches zero and the goodbye has
+  finished), Goon Controller opens my support page on Throne. This never
+  happens when you end a session early or use panic. Switch it off in the
+  session window, under Session.
+  Problems during a session are noted in data\log.txt. If a session stops or
+  the window goes blank, tick "Light mode" in the session window (fewer
+  videos and GIFs at once); it is on by itself on phones and tablets.
+  Narrators go in data\addons\goon-controller\Narrators (one folder per
+  narrator); Settings > Goon Controller explains the file names.
+  Subliminals (tick "Subliminals" in the session window): a hypnotic spiral
+  over the session (style, colour, strength, speed and direction can be set)
+  and quick text and picture flashes, each with a click, finger snap or your
+  own sound. Packs go in data\addons\goon-controller\Subliminals (one folder
+  per pack: .txt files for the words, pictures and sounds); without a pack a
+  few built-in words are used. Don't use subliminals if you have epilepsy or
+  have ever had a seizure from flashing lights. Flashes never come faster
+  than 2 per second.
+
+VIDEO THUMBNAILS
+  If some videos get no thumbnail, put ffmpeg.exe (from ffmpeg.org) in the
+  BooruWare folder and restart BooruWare.
+
+FORGOT THE PASSWORD?
+  On the sign-in page, choose "Forgot your password?" and type your recovery
+  key. You choose a new password, and your favorites, folders and downloads
+  are kept. BooruWare shows the recovery key once after you first sign in;
+  you can see it again (or make a new one) in Settings > Privacy & encryption.
+  Without encryption, deleting data\auth.json (with BooruWare closed) also
+  lets you make a new password.
+
+ENCRYPTION (Settings > Privacy & encryption, PC only)
+  - Tick "Enable encryption": every new download is encrypted with your
+    password as soon as it's finished. Thumbnails, tag lists, favorites,
+    folders and unticked posts are encrypted too; folder names stay.
+  - "Encrypt existing downloads" encrypts what you already have (in the
+    background; keep BooruWare open). "Decrypt all downloads" turns
+    everything back into normal files and switches encryption off.
+  - Encrypted files only open in BooruWare. They get scrambled names
+    ending in .bwe; Explorer and other programs only see scrambled data.
+  - With encryption on, BooruWare asks for the password every time it
+    starts. "Lock" (top bar) on the PC locks it again for every device.
+  - Keep your recovery key safe. Without the password or the recovery key,
+    encrypted downloads can never be opened again.
+  - Your own files (Settings > Library > Your own files) are never changed.
+
+UPDATING
+  BooruWare checks for updates by itself (on GitHub:
+  https://github.com/badraccoon404/BooruWare). The button at the bottom of
+  the sidebar says "Up to date" or "Update to v...". Click it to update: the
+  new version is downloaded, the program files are replaced and BooruWare
+  restarts. Your "data" folder (favorites, folders, settings, password,
+  narrators) is never touched.
+  Updating by hand: download the newest zip from GitHub and copy it over the
+  BooruWare folder, keeping the "data" folder.
+
+ADULTS ONLY (18+)
+  BooruWare is meant for adults only. The first time it starts you are asked
+  to confirm that you are 18 or older and to accept the disclaimer (read it again
+  any time in Settings > About). Badraccoon404 does not host, own or control
+  any content you view with BooruWare and is not responsible for it.
+  BooruWare is provided "as is", without warranty of any kind.
+
+TROUBLESHOOTING
+  Press the ? button in the top bar > Troubleshooting for all tips. In short:
+  - Nothing opens: look for the icon in the tray (behind the ^ arrow by the
+    clock), or run "BooruWare (debug).bat" and check data\log.txt.
+  - "Could not start: no port could be opened": some VPNs, WSL, Docker or
+    Hyper-V reserve network ports. BooruWare tries many ports by itself;
+    restart the PC and try again.
+  - Phone shows "connection is not private": tap Advanced > Continue, install
+    the certificate (steps in Settings > Phone & devices), or untick
+    "Encrypt the connection (HTTPS)" there. Unencrypted means no warnings,
+    but your password and pictures travel unencrypted over your Wi-Fi - only
+    do that on your own private home network.
+  - Still the old version after an update: right-click the tray icon > Exit
+    BooruWare, then start it again.
+  - Phone shows a white page or nothing at all: on the PC, set the Wi-Fi /
+    network to "Private" (Windows Settings > Network & internet), use the
+    address that starts like your router's (usually 192.168.x.x or 10.0.0.x),
+    and make sure the phone is on the same Wi-Fi (not a guest network).
+  - A site says "access denied" or downloads stop: check the API key in
+    Fetcher > Site accounts (press Test), and wait a few minutes if the site
+    says you are going too fast.
+
+SUPPORT
+  BooruWare is completely free. If you enjoy it, you can support me with the
+  Support button in the top bar, or at https://throne.com/badraccoon404
+  Thank you!

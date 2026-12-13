@@ -1,0 +1,69 @@
+BooruWare - QUICK START
+Copyright (c) 2026 Badraccoon404 (badraccoon404@gmail.com). All rights reserved.
+
+Just downloaded BooruWare? These steps get you going in a few minutes.
+Everything else is in "READ ME.txt" and behind the ? button in the program.
+
+1. UNZIP
+   Unzip the whole BooruWare folder somewhere you like, for example
+   D:\BooruWare. Don't run it from inside the zip file.
+   Tip: a folder on a big drive is best. Downloads go into a "Downloads" folder
+   next to the program unless you choose another one.
+
+2. START
+   Double-click "BooruWare.vbs".
+   The first start takes a little longer (up to a minute): BooruWare prepares
+   itself and downloads the parts for its window from Microsoft. This only
+   happens once.
+   After that first start there is a "BooruWare.exe" in the folder (it
+   replaces BooruWare.vbs), and BooruWare is in the Start menu: use either
+   from now on, and pin it to the
+   taskbar if you like (right-click its taskbar button > Pin to taskbar).
+   If Windows asks "Do you want to run this file?", press Run / Open.
+   Nothing happens? Double-click "BooruWare (debug).bat" instead and read what
+   its window says.
+
+3. WELCOME
+   - Used BooruBrowser or BooruFetcher before? BooruWare finds them and offers
+     to bring everything over: folders, favorites, password, phone access,
+     addons, site accounts, API keys and blacklists. Tick what you want and
+     press "Bring it over". Your old programs are only read, never changed.
+   - Create a password (it protects BooruWare, on the PC too). To stay
+     signed in, switch on Remember this device in Settings > Password &
+     sign-in and choose for how many days.
+   - Confirm you are 18 or older and accept the notice.
+
+4. SET UP THE FETCHER (the downloading part)
+   - At the top of the left sidebar, switch from "Browser" to "Fetcher".
+   - Open "Site accounts". Gelbooru and Rule34 need an API key; the page shows
+     where to find it on each site. Paste it, press Save, then Test.
+     Dots in the box mean a key is saved. Keys are stored encrypted.
+   - Under "Save into", check the main downloads folder (or pick your own).
+
+5. YOUR FIRST DOWNLOAD
+   - On the Download page pick a site, type a tag and press Enter.
+   - The big number shows exactly how many files will be downloaded.
+   - Press "Preview" to look first. Click a post to untick it (grey with a
+     red X) so it won't be downloaded. BooruWare remembers it for next time.
+   - Press "Download". When it's done the files show up in the Browser.
+
+6. BROWSE
+   - Switch back to "Browser". Search with tags, open pictures with a click,
+     press the heart for Favorites and make your own folders with the + in
+     the sidebar.
+   - Right-click one of your folders > "Share folder..." to send a friend a
+     small list file. They load it in Fetcher > Shared folder.
+
+GOOD TO KNOW
+   - Closing the window keeps BooruWare running in the tray (by the clock).
+     Right-click the tray icon > Exit to close it completely.
+   - Want it on your phone? Settings > Phone & devices. Phones can only
+     browse; downloading and deleting stay on the PC.
+   - Your favorites, folders, settings and accounts live in the "data"
+     folder. Copy it somewhere to make a backup. Updates never touch it.
+   - BooruWare shows you a recovery key once: save it somewhere safe. If you
+     forget your password, choose "Forgot your password?" on the sign-in page.
+   - Want your downloads private? Settings > Privacy & encryption.
+
+Enjoying BooruWare? It's free. You can support me at
+https://throne.com/badraccoon404 - thank you!

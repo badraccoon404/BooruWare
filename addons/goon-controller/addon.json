@@ -1,0 +1,8 @@
+{
+  "name": "Goon Controller",
+  "version": "1.2",
+  "author": "Badraccoon404",
+  "description": "Timed sessions with modes (Calm to Intense), popups, a slideshow or one video from a folder, tags, sites or GoonController packs, plus narrators with start and goodbye sequences, and optional subliminals (a spiral overlay and text / picture flashes with sounds). After a completed session it opens Badraccoon404's support page on Throne (can be switched off in the session window).",
+  "script": "main.js",
+  "style": "style.css"
+}

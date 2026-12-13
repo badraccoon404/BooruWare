@@ -1,0 +1,141 @@
+/* Goon Controller addon - Copyright (c) 2026 Badraccoon404 (badraccoon404@gmail.com). All rights reserved. */
+.gc-setup h2 { display: flex; align-items: center; gap: 10px; }
+.gc-logo svg, .gc-inline svg { width: 22px; height: 22px; color: var(--accent); }
+.gc-inline svg { width: 16px; height: 16px; vertical-align: -3px; }
+.gc-seg { flex-wrap: wrap; margin-bottom: 10px; }
+.gc-setup select { flex: 1; height: 38px; }
+.gc-setup input[type=number] { width: 90px; }
+.gc-sites { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 2px 12px; }
+.gc-sites i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.gc-count { margin: 6px 0 0 !important; }
+.gc-count.warn { color: var(--danger-text) !important; }
+.gc-custom { display: grid; gap: 6px; margin-top: 8px; }
+.gc-slider { display: grid; grid-template-columns: 210px 1fr 64px; align-items: center; gap: 10px; font-size: 13px; color: var(--soft-text); margin: 4px 0; }
+.gc-slider input { width: 100%; }
+.gc-slider b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.gc-tree { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font: 12px/1.55 Consolas, "Cascadia Mono", monospace; color: var(--soft-text); overflow-x: auto; }
+.gc-narr-list { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+@media (max-width: 820px) { .gc-slider { grid-template-columns: 1fr 52px; } .gc-slider span { grid-column: 1 / -1; } }
+
+/* ---------- session stage ---------- */
+#gcStage { position: fixed; inset: 0; z-index: 200; background: #000; opacity: 0; transition: opacity .8s ease; overflow: hidden; user-select: none; }
+#gcStage.on { opacity: 1; }
+.gc-bg, .gc-bg-layer, .gc-bg-fill, .gc-bg-img { position: absolute; inset: 0; }
+.gc-bg { overflow: hidden; }
+.gc-bg-layer { opacity: 0; transition: opacity 1.4s ease; }
+.gc-bg-layer.on { opacity: 1; }
+/* the same picture, blurred and darker, fills the empty space around it */
+.gc-bg-fill { inset: -80px; background: var(--u) center / cover no-repeat; filter: blur(40px) brightness(.4); }
+/* the picture itself, whole; the blur slider blurs it */
+.gc-bg-img { background: var(--u) center / contain no-repeat; filter: blur(var(--blur, 0px)); }
+.gc-pops { position: absolute; inset: 0; }
+.gc-pop { position: absolute; isolation: isolate; opacity: 0; transform: scale(.96); transition: opacity .6s ease, transform .6s ease; border-radius: 8px; overflow: hidden;
+  box-shadow: 0 12px 50px rgba(0,0,0,.6); background: #000; }
+.gc-pop.on { opacity: 1; transform: none; }
+.gc-pop.slow { transition: opacity 2.6s ease, transform 2.6s ease; }
+.gc-pop img, .gc-pop video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.gc-pop.gc-text { background: rgba(0,0,0,.55); color: #fff; font: 700 clamp(22px, 3.4vw, 46px)/1.2 "Segoe UI", system-ui, sans-serif; padding: .35em .7em;
+  max-width: 80vw; text-align: center; white-space: pre-line; text-shadow: 0 2px 12px rgba(0,0,0,.8); backdrop-filter: blur(6px); border-radius: 14px; z-index: 5; }
+.gc-center { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; opacity: 0; transition: opacity .9s ease; z-index: 8; }
+.gc-center.on { opacity: 1; }
+.gc-center.fast { transition: opacity .45s ease; }
+.gc-center img { width: 80vw; height: 60vh; object-fit: contain; filter: drop-shadow(0 20px 60px rgba(0,0,0,.7)); }
+.gc-hud { position: absolute; top: 14px; left: 14px; z-index: 20; min-width: 190px; padding: 10px 14px 10px; border-radius: 14px; background: rgba(0,0,0,.55);
+  backdrop-filter: blur(8px); color: #fff; font-family: "Segoe UI", system-ui, sans-serif; }
+.gc-time { font: 700 34px/1 "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .5px; }
+.gc-bar { height: 3px; border-radius: 3px; background: rgba(255,255,255,.18); margin: 8px 0 6px; overflow: hidden; }
+.gc-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ff5f8f, #8a6bff); transition: width .2s linear; }
+.gc-meta { font-size: 12px; opacity: .75; }
+.gc-ctrl { display: flex; gap: 6px; margin-top: 8px; }
+.gc-ctrl button { flex: 1; height: 30px; border: 0; border-radius: 8px; background: rgba(255,255,255,.12); color: #fff; font-size: 13px; cursor: pointer; }
+.gc-ctrl button:hover { background: rgba(255,255,255,.24); }
+.gc-paused { position: absolute; inset: 0; z-index: 15; display: grid; place-content: center; text-align: center; background: rgba(0,0,0,.6);
+  color: #fff; font: 700 42px/1.2 "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+.gc-paused span { font-size: 15px; font-weight: 400; opacity: .8; }
+#gcStage.paused .gc-bg-layer, #gcStage.paused .gc-pop { transition-duration: 0s; }
+
+.gc-opt { margin-bottom: 10px; }
+.gc-opt > span:first-child { display: block; font-size: 13px; color: var(--soft-text); margin-bottom: 6px; }
+.gc-opt .seg { margin-bottom: 6px; }
+.gc-secs { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.gc-x { position: absolute; right: 8px; bottom: 8px; max-width: calc(100% - 16px); padding: 4px 11px; border-radius: 20px; border: 1px solid rgba(255,255,255,.18);
+  background: rgba(0,0,0,.45); color: rgba(255,255,255,.9); font: 600 11.5px/1.3 "Segoe UI", system-ui, sans-serif; letter-spacing: .3px; cursor: pointer; z-index: 2;
+  backdrop-filter: blur(6px); opacity: .7; transition: opacity .15s, background .15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gc-x:hover { opacity: 1; background: rgba(0,0,0,.65); }
+.gc-locknote { position: absolute; left: 50%; bottom: 40px; transform: translate(-50%, 10px); padding: 10px 18px; border-radius: 12px; background: rgba(0,0,0,.7);
+  color: #fff; font: 600 15px "Segoe UI", system-ui, sans-serif; opacity: 0; pointer-events: none; z-index: 25; transition: opacity .2s, transform .2s; }
+.gc-locknote.on { animation: gcNote 2.4s ease forwards; }
+@keyframes gcNote { 0% { opacity: 0; transform: translate(-50%, 10px); } 10%, 75% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
+.gc-lock { display: none; font-size: 22px; margin-left: 10px; vertical-align: 4px; }
+#gcStage.locked .gc-lock { display: inline; animation: gcPop .4s ease; }
+#gcStage.locked .gc-time { color: #ff4d5e; text-shadow: 0 0 18px rgba(255,60,80,.45); }
+#gcStage.locked .gc-bar i { background: #ff4d5e; }
+#gcStage.locked .gc-x { display: none; }
+#gcStage.locked .gc-ctrl button[data-a="pause"], #gcStage.locked .gc-ctrl button[data-a="end"] { opacity: .35; }
+@keyframes gcPop { from { transform: scale(1.6); opacity: 0; } }
+.gc-lockrow input[type=number] { width: 70px !important; height: 30px !important; margin: 0 4px; }
+
+.gc-rates { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.gc-rates .rt[data-r=u].on i { background: var(--muted); }
+
+/* session types */
+.gc-kind-help { margin: -2px 0 6px !important; }
+.gc-vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; max-height: 260px; overflow: auto; padding: 2px; }
+.gc-vid { position: relative; aspect-ratio: 1; border-radius: 9px; overflow: hidden; border: 2px solid transparent; padding: 0; background: var(--panel2); cursor: pointer; }
+.gc-vid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gc-vid span { position: absolute; right: 4px; bottom: 4px; font: 600 11px "Segoe UI", sans-serif; color: #fff; background: rgba(0,0,0,.65); padding: 0 5px; border-radius: 5px; }
+.gc-vid span:empty { display: none; }
+.gc-vid.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.gc-warn { color: var(--danger-text); }
+.gc-slide { position: absolute; inset: 0; }
+.gc-slide-item { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; overflow: hidden; }
+.gc-slide-item.on { opacity: 1; }
+/* the slideshow's picture itself is never blurred (the blur slider is for the popups' background) */
+.gc-slide-item .gc-bg-img { filter: none; }
+.gc-slide-item.slow, .gc-mainvid.slow { transition: opacity 2.6s ease; }
+.gc-slide-item video, .gc-mainvid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.gc-mainvid { opacity: 0; transition: opacity 1s ease; }
+.gc-mainvid.on { opacity: 1; }
+.gc-vid i { display: grid; place-items: center; height: 100%; font: 700 11px "Segoe UI", sans-serif; letter-spacing: 1px; color: var(--faint); font-style: normal; }
+#modal input[type=time] { height: 38px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel2); padding: 0 10px; outline: none; font: inherit; color: inherit; }
+#gcUntilRow { align-items: center; gap: 10px; }
+
+/* first-time notice and the quiet support option */
+.gc-notice { border: 1px solid var(--line); background: var(--panel2); border-radius: 12px; padding: 12px 14px; margin: 4px 0 12px; font-size: 13px; color: var(--soft-text); line-height: 1.5; }
+.gc-quiet { font-size: 12px; color: var(--muted); }
+
+/* ---------- subliminals ---------- */
+.gc-subgrid { display: grid; grid-template-columns: 1fr 140px; gap: 16px; align-items: start; margin-top: 6px; }
+.gc-colors { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--soft-text); margin: 2px 0 6px; }
+.gc-colors input[type=color] { width: 38px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: none; cursor: pointer; }
+.gc-sw { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; padding: 0; }
+.gc-sw:hover { transform: scale(1.12); }
+.gc-indent { margin-left: 26px; }
+.gc-spiral-prev { position: relative; width: 140px; height: 140px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle, #555, #1a1a1a); border: 1px solid var(--line); }
+.gc-spiral-prev canvas { position: absolute; left: 50%; top: 50%; width: 170px; height: 170px; transform: translate(-50%, -50%); animation: gcSpin var(--turn, 8s) linear infinite; opacity: var(--op, .3); }
+.gc-spiral-prev.ccw canvas { animation-direction: reverse; }
+.gc-spiral-prev.pulse canvas { animation: gcSpin var(--turn, 8s) linear infinite, gcBreath 6s ease-in-out infinite; }
+.gc-spiral-prev.ccw.pulse canvas { animation-direction: reverse, normal; }
+@media (max-width: 820px) { .gc-subgrid { grid-template-columns: 1fr; } .gc-spiral-prev { margin: 0 auto; } }
+
+/* the spiral turns on the graphics card: the picture is drawn once and only rotated */
+.gc-spiral { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity 1.6s ease; }
+.gc-spiral.on { opacity: var(--op); }
+.gc-spiral.on.pulse { animation: gcBreath 6s ease-in-out infinite; }
+.gc-spiral.gone { opacity: 0 !important; animation: none !important; transition: opacity 2.6s ease; }
+.gc-spiral canvas { position: absolute; left: 50%; top: 50%; width: var(--sz); height: var(--sz); transform: translate(-50%, -50%);
+  animation: gcSpin var(--turn) linear infinite; will-change: transform; }
+.gc-spiral.ccw canvas { animation-direction: reverse; }
+#gcStage.paused .gc-spiral, #gcStage.paused .gc-spiral canvas { animation-play-state: paused; }
+@keyframes gcSpin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes gcBreath { 0%, 100% { opacity: var(--op); } 50% { opacity: calc(var(--op) * .5); } }
+
+/* text and picture flashes: on top of everything except the timer and the pause screen */
+.gc-flash { position: absolute; inset: 0; z-index: 12; display: grid; place-items: center; pointer-events: none; opacity: 0; }
+.gc-flash.on { opacity: 1; }
+.gc-flash.soft { transition: opacity .12s ease; }
+.gc-flash.fade { transition: opacity .16s ease-in; }
+.gc-flash.fade:not(.on) { transition: opacity .24s ease-out; }
+.gc-fl-text { font: 800 clamp(40px, 8vw, 130px)/1.05 "Segoe UI", system-ui, sans-serif; color: #fff; text-align: center; max-width: 86vw; white-space: pre-line;
+  letter-spacing: .02em; text-shadow: 0 0 28px var(--glow, #ff5f8f), 0 0 3px #000, 0 4px 30px rgba(0,0,0,.85); }
+.gc-flash img { max-width: 70vw; max-height: 70vh; object-fit: contain; filter: drop-shadow(0 10px 50px rgba(0,0,0,.7)); }

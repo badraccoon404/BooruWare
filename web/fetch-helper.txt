@@ -1,0 +1,53 @@
+(async () => {
+  const params = new URLSearchParams(location.search);
+  const uid = params.get('id');
+  if (!uid || params.get('page') !== 'favorites') { alert('Open your own favorites page first, then run this again.'); return; }
+  const sleep = ms => new Promise(res => setTimeout(res, ms));
+  const getIds = html => [...html.matchAll(/page=post(?:&amp;|&)s=view(?:&amp;|&)id=(\d+)/g)].map(m => m[1]);
+  // Work out how many pages there are from the page links at the bottom
+  let lastPid = parseInt(params.get('pid') || '0', 10);
+  for (const m of document.documentElement.innerHTML.matchAll(/[?&](?:amp;)?pid=(\d+)/g)) lastPid = Math.max(lastPid, parseInt(m[1], 10));
+  const known = lastPid > 0;
+  const totalPages = known ? Math.floor(lastPid / 50) + 1 : 100000;
+  const startText = prompt('BooruWare helper: ' + (known ? 'found ' + totalPages + ' pages of favorites.' : "couldn't count the pages.") + '\nStart from page:', '1');
+  if (startText === null) return;
+  const startPage = Math.max(1, parseInt(startText, 10) || 1);
+  const ids = new Set();
+  let lastGood = startPage - 1, stoppedAt = 0;
+  for (let page = startPage; page <= totalPages; page++) {
+    const url = '/index.php?page=favorites&s=view&id=' + uid + '&pid=' + ((page - 1) * 50);
+    let found = null;
+    const tries = known ? 5 : 2;
+    for (let attempt = 1; attempt <= tries; attempt++) {
+      try {
+        const r = await fetch(url, { credentials: 'include' });
+        if (r.ok) {
+          const f = getIds(await r.text());
+          if (f.length) { found = f; break; }
+          // An empty page at (or after) the last page is simply the end - no need to wait and retry
+          if (!known || page >= totalPages - 1) { found = []; break; }
+        }
+        console.log('BooruWare helper: page ' + page + ' gave no favorites (status ' + r.status + ') - waiting ' + (attempt * 15) + 's and trying again...');
+      } catch (e) {
+        console.log('BooruWare helper: page ' + page + ' failed (' + e + ') - waiting ' + (attempt * 15) + 's and trying again...');
+      }
+      if (attempt < tries) await sleep(attempt * 15000);
+    }
+    if (found && found.length === 0) { console.log('BooruWare helper: page ' + page + ' is empty - that is the end.'); break; }
+    if (!found) { if (known) stoppedAt = page; break; }
+    found.forEach(id => ids.add(id));
+    lastGood = page;
+    console.log('BooruWare helper: page ' + page + (known ? ' of ' + totalPages : '') + ' done - ' + ids.size + ' favorites so far');
+    await sleep(2000);
+  }
+  if (ids.size === 0) { alert('No favorites could be read. Reload the page, wait a minute and try again.'); return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([[...ids].join('\n')], { type: 'text/plain' }));
+  a.download = location.hostname.replace(/^www\./, '') + '_favorites_' + uid + '_pages_' + startPage + '-' + lastGood + '.txt';
+  document.body.appendChild(a); a.click();
+  if (stoppedAt) {
+    alert('Saved ' + ids.size + ' favorites (pages ' + startPage + '-' + lastGood + ').\n\nThe site stopped answering at page ' + stoppedAt + ' - it is probably slowing you down.\nWait a few minutes, reload this page, run the helper again and start from page ' + stoppedAt + '.\nIn BooruWare you can load all the .txt files together.');
+  } else {
+    alert('Done! ' + ids.size + ' favorites (pages ' + startPage + '-' + lastGood + ') saved to your Downloads folder. Load the .txt file in BooruWare (Download page > Saved pages / links).');
+  }
+})();

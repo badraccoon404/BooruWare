@@ -1,0 +1,43 @@
+BooruWare License
+
+Copyright (c) 2026 Badraccoon404. All rights reserved.
+
+BooruWare ("the Software") is free software in the sense that it costs nothing.
+You may download it and use it free of charge, for personal, non-commercial use.
+
+You MAY:
+  - download, install and use the Software on any number of your own computers;
+  - read the source code and change it for your own personal use;
+  - write addons for your own personal use;
+  - share links to the official download page (this GitHub repository).
+
+You may NOT, without written permission from Badraccoon404:
+  - sell the Software, or include it in anything that is sold;
+  - publish or distribute modified versions of the Software;
+  - remove or change the copyright notices, the 18+ notice or the disclaimer;
+  - present the Software, or a copy of it, as your own work.
+
+ADULTS ONLY
+The Software can download and display sexually explicit content.
+It may only be used by adults (18 or older, and a legal adult where they live),
+and only where viewing such content is legal.
+
+NO WARRANTY
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OF OR OTHER DEALINGS IN THE SOFTWARE.
+
+USER RESPONSIBILITY
+The Software downloads posts from websites the user chooses and displays files
+on the user's own computer. The author does not host, own, upload, control or
+review that content and is not responsible for what users download, keep, view
+or share. Users are solely responsible for their use of the Software, for the
+content they download and view with it, for following the terms of the websites
+they use, and for complying with all applicable laws.
+
+The Software is not affiliated with, endorsed by or connected to any of the
+websites its files may come from. All names and trademarks belong to their
+respective owners.
