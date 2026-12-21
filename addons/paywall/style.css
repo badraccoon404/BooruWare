@@ -1,0 +1,51 @@
+/* Paywall - addon for BooruWare. Copyright (c) 2026 Badraccoon404. All rights reserved. */
+.pw { position: relative; }
+.pw-head { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.pw-head h2 { margin: 0 0 2px !important; }
+.pw-head > div:nth-child(2) { flex: 1; }
+.pw-ico { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; margin: 0 auto; }
+.pw-ico svg { width: 24px; height: 24px; }
+.pw-head .pw-ico { margin: 0; }
+.pw-bal { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
+.pw-bal b { font-size: 26px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.pw-sec { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 6px; }
+.pw-sec h3 { margin: 8px 0 4px; font-size: 15px; }
+.pw-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+.pw .btn.on { background: var(--accent-soft); color: var(--strong); border-color: var(--accent); }
+.pw-grid { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; align-items: center; margin: 14px 0; }
+.pw-grid label { color: var(--muted); font-size: 13px; }
+#modal .pw input[type=number], #modal .pw input[type=text] { height: 36px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); padding: 0 10px; outline: none; font: inherit; }
+#modal .pw input[type=number] { width: 90px; flex: none; }
+#modal .pw .pw-num { width: 100px; }
+.pw-foot { margin-top: 14px; color: var(--faint); }
+.pw-confirm { position: absolute; inset: -6px; background: color-mix(in srgb, var(--panel) 80%, transparent); display: grid; place-items: center; border-radius: 12px; z-index: 5; }
+.pw-confirm-box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; max-width: 420px; box-shadow: 0 20px 60px var(--shadow); }
+.pw-confirm-box h3 { margin: 0 0 8px; }
+/* the viewer panel for a locked post */
+.gate-box h3 { margin: 10px 0 6px; font-size: 18px; }
+.gate-box p { margin: 0 0 14px; color: var(--muted); }
+.pw-evs { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+#modal .pw .pw-ev { padding: 5px 10px; font-size: 12.5px; }
+#modal .pw select { height: 36px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); padding: 0 10px; }
+#modal .pw input[type=range] { width: 120px; accent-color: var(--accent); }
+/* the locked post: two buttons side by side, in BooruWare's style */
+.pw-gate-btns { display: flex; gap: 10px; justify-content: center; margin-top: 4px; }
+.gate-box .btn { border-radius: 9px; padding: 9px 18px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+.gate-box .btn:hover { background: var(--panel3); }
+.gate-box .btn.primary { background: linear-gradient(90deg, var(--accent), var(--accent-end, #ff7a7a)); border: 0; color: #fff; font-weight: 600; }
+.gate-box .btn.primary:hover { filter: brightness(1.07); }
+/* refill: the packs, then the current credits a little apart */
+.pw-packs .pw-now { margin-left: 22px; font-size: 14px; color: var(--muted); white-space: nowrap; }
+.pw-packs .pw-now b { color: var(--accent); font-size: 17px; font-variant-numeric: tabular-nums; }
+/* the two modes */
+.pw-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+#modal .pw .pw-mode { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+#modal .pw .pw-mode b { font-size: 16px; color: var(--strong); margin-bottom: 2px; }
+#modal .pw .pw-mode:hover { background: var(--panel3); }
+#modal .pw .pw-mode.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
+@media (max-width: 560px) { .pw-modes { grid-template-columns: 1fr; } }
+/* voice lines: not ready yet */
+.pw-soon { position: relative; }
+.pw-soon-body { opacity: .35; filter: grayscale(1); pointer-events: none; user-select: none; }
+.pw-soon-tag { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%) rotate(-4deg); padding: 6px 18px; border-radius: 10px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-end, #ff7a7a)); color: #fff; font-weight: 700; letter-spacing: .5px; box-shadow: 0 8px 24px var(--shadow); }

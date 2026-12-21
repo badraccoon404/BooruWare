@@ -1,0 +1,19 @@
+/* Censor - addon for BooruWare. Copyright (c) 2026 Badraccoon404. All rights reserved. */
+body.cz-moving video { filter: blur(32px) brightness(.85) !important; }
+.cz-head { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.cz-head h2 { margin: 0 0 2px !important; }
+.cz-ico { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
+.cz-ico svg { width: 24px; height: 24px; }
+.cz-sec { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 6px; }
+.cz-sec h3 { margin: 8px 0 6px; font-size: 15px; }
+.cz-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+.cz-onrow { margin: 4px 0 6px; }
+.cz-gap { flex: 1; }
+.cz-list { margin: 6px 0 10px; padding-left: 20px; line-height: 1.7; }
+.cz-list label.check { margin: 4px 0 !important; }
+.cz-grid { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: center; margin: 8px 0; }
+.cz-grid > label { color: var(--muted); font-size: 13px; }
+#modal .cz select { height: 36px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); padding: 0 10px; max-width: 100%; }
+#modal .cz input[type=range] { width: 180px; accent-color: var(--accent); vertical-align: middle; }
+.cz-bar { height: 8px; border-radius: 6px; background: var(--panel3); overflow: hidden; margin: 8px 0 4px; }
+.cz-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2, var(--accent))); }

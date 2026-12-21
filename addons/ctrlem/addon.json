@@ -1,0 +1,8 @@
+{
+  "name": "CtrlEm",
+  "version": "1.0",
+  "author": "Badraccoon404",
+  "description": "Send a post to someone on CtrlEm (ctrlem.com) as a popup, wallpaper, video overlay or live wallpaper, with your own CtrlEm API key. Uses the post's link on the site it came from; nothing of yours is uploaded. The other person decides what arrives: only people who allow API commands get it, and only the commands they have switched on. Only on the PC.",
+  "script": "main.js",
+  "style": "style.css"
+}

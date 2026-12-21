@@ -480,6 +480,7 @@ public class BFJob
         string line = "{\"file\":" + BBJson.Esc(fileName) + ",\"site\":" + BBJson.Esc(J.SiteKey) + ",\"id\":" + p.Id + ",\"md5\":" + BBJson.Esc(p.Md5 ?? "")
             + ",\"rating\":" + BBJson.Esc(p.Rating) + ",\"tags\":" + BFCore.JsonList(p.Tags) + ",\"categories\":" + cats
             + ",\"post\":" + BBJson.Esc(BFCore.PostUrl(J.SiteKey, p.Id)) + ",\"source\":" + BBJson.Esc(w.Url ?? "")
+            + RelJson(p.RelKnown ? p.Parent : -1, p.Pools)
             + ",\"added\":\"" + DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture) + "\"}\n";
         lock (fileLock)
         {
@@ -694,6 +695,17 @@ public class BFJob
         public string File, Site, Md5 = "", Rating = "unknown", Post = "", Source = "", Added = "", Note;
         public object Id;
         public string[] Tags = new string[0];
+        public long Parent = -1;        // -1 = not known yet (Repair asks the site), 0 = no parent
+        public long[] Pools;
+        public string Raw;              // the line as it was: kept as it is for files that aren't from a booru (Get Real, etc.)
+    }
+    // the related-posts part of an index line
+    static string RelJson(long parent, long[] pools)
+    {
+        if (parent < 0) return "";
+        string s = ",\"parent\":" + parent;
+        if (pools != null && pools.Length > 0) s += ",\"pools\":[" + string.Join(",", pools.Select(x => x.ToString()).ToArray()) + "]";
+        return s;
     }
 
     void Repair()
@@ -730,14 +742,17 @@ public class BFJob
                         File = fn, Site = BBJson.Str(d, "site"), Md5 = BBJson.Str(d, "md5"), Rating = BBJson.Str(d, "rating"),
                         Post = BBJson.Str(d, "post"), Source = BBJson.Str(d, "source"), Added = BBJson.Str(d, "added"),
                         Note = BBJson.Str(d, "note"), Id = d.ContainsKey("id") ? d["id"] : null,
-                        Tags = BBJson.List(d, "tags").Select(x => Convert.ToString(x)).Where(x => !string.IsNullOrEmpty(x)).ToArray()
+                        Tags = BBJson.List(d, "tags").Select(x => Convert.ToString(x)).Where(x => !string.IsNullOrEmpty(x)).ToArray(),
+                        Parent = d.ContainsKey("parent") ? BFCore.Long(d["parent"]) : -1, Raw = l.Trim()
                     };
+                    var pl = BBJson.List(d, "pools").Select(x => BFCore.Long(x)).Where(x => x > 0).ToArray();
+                    if (pl.Length > 0) e.Pools = pl;
                     if (!entries.ContainsKey(fn)) order.Add(fn);
                     entries[fn] = e;
                 }
             }
             // 2. forget files that were deleted
-            var fileSet = new HashSet<string>(media, StringComparer.OrdinalIgnoreCase);
+            var fileSet = new HashSet<string>(Directory.GetFiles(folder).Select(x => BBVault.PlainName(x)), StringComparer.OrdinalIgnoreCase);
             foreach (var k in entries.Keys.ToList()) if (!fileSet.Contains(k)) { entries.Remove(k); removed++; }
             order = order.Where(x => entries.ContainsKey(x)).ToList();
 
@@ -765,7 +780,7 @@ public class BFJob
                     string f;
                     if (!nameById.TryGetValue(sk + "|" + p.Id, out f)) continue;
                     if (p.Categories != null && p.Categories.Count > 0) C.AddTypes(sk, p.Categories);
-                    entries[f] = new Entry { File = f, Site = sk, Id = p.Id, Md5 = p.Md5 ?? "", Rating = p.Rating, Tags = p.Tags, Post = BFCore.PostUrl(sk, p.Id), Source = p.Url ?? "", Added = When(folder, f) };
+                    entries[f] = new Entry { File = f, Site = sk, Id = p.Id, Md5 = p.Md5 ?? "", Rating = p.Rating, Tags = p.Tags, Post = BFCore.PostUrl(sk, p.Id), Source = p.Url ?? "", Added = When(folder, f), Parent = p.RelKnown ? p.Parent : -1, Pools = p.Pools };
                     order.Add(f);
                     added++;
                 }
@@ -778,6 +793,35 @@ public class BFJob
                     entries[f] = new Entry { File = f, Site = sk, Id = id, Post = BFCore.PostUrl(sk, id), Added = When(folder, f), Note = "not found on the site (maybe deleted)" };
                     order.Add(f);
                 }
+            }
+
+            // 3b. related posts (parent / children, e621 pools) for files downloaded before BooruWare saved them
+            var noRel = new Dictionary<string, List<Entry>>();
+            foreach (var e in entries.Values)
+            {
+                if (e.Parent >= 0 || string.IsNullOrEmpty(e.Site) || !BFCore.Sites.ContainsKey(e.Site) || BFCore.Long(e.Id) <= 0) continue;
+                if (BFCore.Sites[e.Site].Kind == "gelbooru01") continue;      // a site read from its web pages: they don't say
+                List<Entry> l;
+                if (!noRel.TryGetValue(e.Site, out l)) noRel[e.Site] = l = new List<Entry>();
+                l.Add(e);
+            }
+            foreach (var sk in noRel.Keys.ToList())
+            {
+                if (St.Stop) break;
+                var list = noRel[sk];
+                var byId = new Dictionary<long, Entry>();
+                foreach (var e in list) byId[BFCore.Long(e.Id)] = e;
+                Log("  Finding related posts (parent / child) for " + list.Count + " " + BFCore.Sites[sk].Name + " posts...");
+                int linked = 0;
+                foreach (var p in C.PostsByIds(sk, byId.Keys.ToList(), Acct(sk), J.UA, DelayMs))
+                {
+                    Entry e;
+                    if (p == null || !p.RelKnown || !byId.TryGetValue(p.Id, out e)) continue;
+                    e.Parent = p.Parent; e.Pools = p.Pools;
+                    if (p.Parent > 0 || p.Pools != null) linked++;
+                }
+                if (!St.Stop) foreach (var e in list) if (e.Parent < 0) e.Parent = 0;     // not on the site anymore: not asked again
+                Log("  " + linked + " of them have a parent post" + (sk == "e621" ? " or are in a pool" : "") + ".");
             }
 
             // 4. tag types
@@ -831,10 +875,11 @@ public class BFJob
             {
                 var e = entries[fn];
                 bool isSite = BFCore.Sites.ContainsKey(e.Site ?? "");
+                if (!isSite && !string.IsNullOrEmpty(e.Raw)) { sb.Append(e.Raw).Append('\n'); continue; }
                 sb.Append("{\"file\":").Append(BBJson.Esc(e.File)).Append(",\"site\":").Append(BBJson.Esc(e.Site ?? ""))
                   .Append(",\"id\":").Append(IdJson(e.Id)).Append(",\"md5\":").Append(BBJson.Esc(e.Md5 ?? "")).Append(",\"rating\":").Append(BBJson.Esc(e.Rating ?? ""))
                   .Append(",\"tags\":").Append(BFCore.JsonList(e.Tags)).Append(",\"categories\":").Append(isSite ? C.CategoriesJson(e.Site, e.Tags) : "null")
-                  .Append(",\"post\":").Append(BBJson.Esc(e.Post ?? "")).Append(",\"source\":").Append(BBJson.Esc(e.Source ?? "")).Append(",\"added\":").Append(BBJson.Esc(e.Added ?? ""));
+                  .Append(",\"post\":").Append(BBJson.Esc(e.Post ?? "")).Append(",\"source\":").Append(BBJson.Esc(e.Source ?? "")).Append(",\"added\":").Append(BBJson.Esc(e.Added ?? "")).Append(RelJson(e.Parent, e.Pools));
                 if (!string.IsNullOrEmpty(e.Note)) sb.Append(",\"note\":").Append(BBJson.Esc(e.Note));
                 sb.Append("}\n");
                 if (J.Sidecar && e.Tags.Length > 0)

@@ -49,10 +49,13 @@ function nice(tag) { return tag.replace(/_/g, ' '); }
 function fmt(n) { return n.toLocaleString('en-US'); }
 function hash(str, seed) { let h = 2166136261 ^ Math.floor(seed * 1e9); for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 function newId() { return 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-function thumbUrl(it) { return `/thumb?r=${it.r}&p=${enc(it.p)}&k=${enc(it.k)}`; }
-function fileUrl(it) { return `/file?r=${it.r}&p=${enc(it.p)}`; }
+// MEDIA_VER: set while the Censor addon is on, so pictures the browser kept from before are never shown
+let MEDIA_VER = '';
+const mv = () => MEDIA_VER ? '&v=' + MEDIA_VER : '';
+function thumbUrl(it) { return `/thumb?r=${it.r}&p=${enc(it.p)}&k=${enc(it.k)}${mv()}`; }
+function fileUrl(it) { return `/file?r=${it.r}&p=${enc(it.p)}${mv()}`; }
 // a full-screen sized copy of big pictures (the original for GIFs and small pictures)
-function previewUrl(it) { return `/preview?r=${it.r}&p=${enc(it.p)}&k=${enc(it.k)}`; }
+function previewUrl(it) { return `/preview?r=${it.r}&p=${enc(it.p)}&k=${enc(it.k)}${mv()}`; }
 let toastTimer = 0;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 1800); }
 function normRating(r) {
@@ -66,14 +69,14 @@ function normRating(r) {
 }
 const OPS = '<span class="t-ops"><button class="t-op" data-op="add" title="Add to search">＋</button><button class="t-op" data-op="not" title="Exclude from search">－</button></span>';
 // tag types (from the downloader) and how they are shown
-const TYPE_ORDER = ['artist', 'circle', 'contributor', 'copyright', 'character', 'species', 'general', 'meta', 'lore', 'invalid'];
-const TYPE_LABEL = { artist: 'Artist', circle: 'Circle', contributor: 'Contributor', copyright: 'Copyright', character: 'Character', species: 'Species', general: 'General', meta: 'Meta', lore: 'Lore', invalid: 'Invalid / deprecated' };
+const TYPE_ORDER = ['artist', 'circle', 'contributor', 'copyright', 'character', 'niche', 'species', 'general', 'meta', 'lore', 'invalid'];
+const TYPE_LABEL = { artist: 'Artist', circle: 'Circle', contributor: 'Contributor', copyright: 'Copyright', character: 'Character', species: 'Species', general: 'General', meta: 'Meta', lore: 'Lore', invalid: 'Invalid / deprecated', niche: 'Niche' };
 const TYPE_WORDS = { general: 'general', tag: 'general', artist: 'artist', circle: 'circle', contributor: 'contributor', copyright: 'copyright', series: 'copyright', franchise: 'copyright',
-  character: 'character', species: 'species', meta: 'meta', metadata: 'meta', lore: 'lore', invalid: 'invalid', deprecated: 'invalid', faults: 'general', ambiguous: 'general' };
+  character: 'character', niche: 'niche', species: 'species', meta: 'meta', metadata: 'meta', lore: 'lore', invalid: 'invalid', deprecated: 'invalid', faults: 'general', ambiguous: 'general' };
 const NUM_DANBOORU = { 0: 'general', 1: 'artist', 3: 'copyright', 4: 'character', 5: 'meta', 6: 'invalid' };
 const NUM_MOEBOORU = { 0: 'general', 1: 'artist', 3: 'copyright', 4: 'character', 5: 'circle', 6: 'general' };
 const NUM_E621 = { 0: 'general', 1: 'artist', 2: 'contributor', 3: 'copyright', 4: 'character', 5: 'species', 6: 'invalid', 7: 'meta', 8: 'lore' };
-const TYPE_FILTERS = ['artist', 'circle', 'contributor', 'copyright', 'character', 'species', 'general', 'meta', 'lore'];
+const TYPE_FILTERS = ['artist', 'circle', 'contributor', 'copyright', 'character', 'niche', 'species', 'general', 'meta', 'lore'];
 function normType(v, site) {
   if (v === null || v === undefined || v === '') return null;
   if (typeof v === 'number' || /^\d+$/.test(String(v))) return ((/^e(621|926)/.test(site) ? NUM_E621 : /^(yandere|konachan)/.test(site) ? NUM_MOEBOORU : NUM_DANBOORU)[+v]) || 'general';
@@ -120,6 +123,13 @@ const SITE_INFO = {
   censored: { name: 'Censored', short: 'CEN', color: '#ef4444' },
   yandere: { name: 'yande.re', short: 'YD', color: '#ec4899' },
   konachan: { name: 'Konachan', short: 'KC', color: '#84cc16' },
+  redgifs: { name: 'Redgifs', short: 'RG', color: '#e11d48' },
+  hypnotube: { name: 'Hypnotube', short: 'HT', color: '#7c3aed' },
+  civitai: { name: 'Civitai', short: 'CV', color: '#2563eb' },
+  pornhub: { name: 'Pornhub', short: 'PH', color: '#f59e0b' },
+  elitebabes: { name: 'EliteBabes', short: 'EB', color: '#db2777' },
+  pmvhaven: { name: 'PMVHaven', short: 'PMV', color: '#0d9488' },
+  wallhaven: { name: 'Wallhaven', short: 'WH', color: '#7c5cbf' },
   local: { name: 'Local files', short: 'LOC', color: '#6b7280' },
 };
 // sites added to the downloader later still work: they get a name and a colour of their own
@@ -150,6 +160,7 @@ const prefs = () => S.data.prefs || (S.data.prefs = {});
 // ------------------------------------------------------------------ library
 async function loadLibrary() {
   const lib = await api.get('/api/library');
+  MEDIA_VER = lib.mediaVer || '';
   S.roots = lib.roots || [];
   S.libVer = lib.ver;
   const items = [], byKey = new Map(), intern = new Map(), tagType = new Map(), siteTypes = new Map();
@@ -187,7 +198,7 @@ async function loadLibrary() {
         // shown once, but it belongs to every site it came from
         it.paths.push({ r: f.r, p });
         const set = new Set(it.tags); tags.forEach(t => set.add(t)); it.tags = Array.from(set);
-        if (!it.posts.some(x => x.site === itSite && x.id === itId)) it.posts.push({ site: itSite, id: itId, post: raw.post || '', file: raw.file });
+        if (!it.posts.some(x => x.site === itSite && x.id === itId)) it.posts.push({ site: itSite, id: itId, post: raw.post || '', file: raw.file, source: raw.source || '', fileurl: raw.fileurl || '' });
         if (!it.sites.includes(itSite)) it.sites.push(itSite);
         if (!it.rating) it.rating = normRating(raw.rating);
         continue;
@@ -195,11 +206,12 @@ async function loadLibrary() {
       const ext = (raw.file.split('.').pop() || '').toLowerCase();
       it = {
         k: raw._k, file: raw.file, r: f.r, p, paths: [{ r: f.r, p }],
-        site: itSite, sites: [itSite], posts: [{ site: itSite, id: itId, post: raw.post || '', file: raw.file }],
+        site: itSite, sites: [itSite], posts: [{ site: itSite, id: itId, post: raw.post || '', file: raw.file, source: raw.source || '', fileurl: raw.fileurl || '' }],
         id: itId, idn: Number(itId) || 0,
         post: raw.post || '', rating: normRating(raw.rating), added: Date.parse(raw.added) || 0,
         ext, type: VIDEO_EXT.has(ext) ? 'video' : ext === 'gif' ? 'gif' : 'image',
         tags: Array.from(new Set(tags)), note: raw.note || '',
+        parent: Number(raw.parent) || 0, pools: Array.isArray(raw.pools) ? raw.pools.map(Number).filter(Boolean) : null,
       };
       it.i = items.length; items.push(it); byKey.set(it.k, it);
     }
@@ -369,7 +381,34 @@ function sortResults(res, order) {
   else if (order === 'added_asc' || order === 'old' || order === 'oldest') res.sort((a, b) => it[a].added - it[b].added || a - b);
   else if (order === 'id' || order === 'id_desc') res.sort((a, b) => it[b].idn - it[a].idn);
   else if (order === 'id_asc') res.sort((a, b) => it[a].idn - it[b].idn);
-  else if (order === 'random') { const h = new Map(res.map(i => [i, hash(it[i].k, S.seed)])); res.sort((a, b) => h.get(a) - h.get(b)); }
+  else if (order === 'random') {
+    // related posts (a parent and its children, an e621 pool) get one random spot together, the parent first, then in post order
+    const fam = families(), h = new Map(res.map(i => [i, hash(fam[i], S.seed)]));
+    const top = i => (it[i].site + '_' + it[i].idn === fam[i] ? 0 : 1);
+    res.sort((a, b) => h.get(a) - h.get(b) || (fam[a] < fam[b] ? -1 : fam[a] > fam[b] ? 1 : 0) || top(a) - top(b) || it[a].idn - it[b].idn);
+  }
+}
+// which "family" each post belongs to: its pool (e621), else the top parent it leads to (also through parents that aren't downloaded)
+function families() {
+  const it = S.items;
+  if (S.famFor === it) return S.fam;
+  const byPost = new Map();
+  for (const x of it) if (x.idn) byPost.set(x.site + '_' + x.idn, x);
+  const fam = new Array(it.length);
+  for (const x of it) {
+    if (x.pools && x.pools.length) { fam[x.i] = x.site + ':pool' + Math.min(...x.pools); continue; }
+    let key = x.idn ? x.site + '_' + x.idn : x.k, r = x, n = 0;
+    while (r.parent && n++ < 20) {
+      key = r.site + '_' + r.parent;
+      const up = byPost.get(key);
+      if (!up || up === x) break;
+      if (up.pools && up.pools.length) { key = up.site + ':pool' + Math.min(...up.pools); break; }
+      r = up;
+    }
+    fam[x.i] = key;
+  }
+  S.fam = fam; S.famFor = it;
+  return fam;
 }
 
 // ------------------------------------------------------------------ folders
@@ -481,14 +520,14 @@ function renderSubfolders() {
   box.innerHTML = kids.map(f => {
     const live = f.items.filter(k => S.byKey.has(k));
     const cover = live.length ? S.byKey.get(live[live.length - 1]) : null;
-    return `<div class="fcard" data-go="folder:${f.id}">${cover ? `<img src="${thumbUrl(cover)}" loading="lazy">` : ''}
+    return `<div class="fcard" data-go="folder:${f.id}">${cover ? `<img src="${thumbUrl(cover)}" loading="lazy"${gated(cover) ? ' class="gated-img"' : ''}>` : ''}
       <div class="fc-label"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4l2 2h9A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>${esc(f.name)}<em>${live.length}</em></div></div>`;
   }).join('');
 }
 
 function makeTile(it, n) {
   const d = document.createElement('div');
-  d.className = 'tile' + (S.selected.has(it.k) ? ' sel' : '');
+  d.className = 'tile' + (S.selected.has(it.k) ? ' sel' : '') + (gated(it) ? ' gated' : '');
   d.dataset.n = n;
   d.draggable = true;
   const fav = !!S.data.favorites[it.k];
@@ -496,7 +535,7 @@ function makeTile(it, n) {
     + `<span class="badges">${prefs().noSiteBadge ? '' : it.sites.slice(0, 3).map(x => { const si = siteInfo(x); return `<span class="badge site" style="--sc:${si.color}" title="${esc(si.name)}">${esc(si.short)}</span>`; }).join('')}`
     + (it.type !== 'image' ? `<span class="badge ${it.type}">${it.type === 'video' ? 'VIDEO' : 'GIF'}</span>` : '') + `</span>`
     + (it.rating ? `<span class="rate r-${it.rating}" title="${RATING_NAME[it.rating]}"></span>` : '')
-    + `<button class="t-fav${fav ? ' on' : ''}" title="Favorite">♥</button><span class="t-check"></span>`;
+    + `<button class="t-fav${fav ? ' on' : ''}" title="Favorite">♥</button><span class="t-check"></span><span class="gate-lock">🔒</span>`;
   return d;
 }
 
@@ -736,6 +775,7 @@ function promptModal(title, value, placeholder) {
     inp.onkeydown = e => { if (e.key === 'Enter') done(inp.value.trim() || null); if (e.key === 'Escape') done(null); };
   });
 }
+async function lockNow() { flushData(); try { await api.post('/api/auth/logout'); } catch { } toLogin(); }
 function confirmModal(title, text, okLabel) {
   return new Promise(resolve => {
     const m = modal(`<h2>${esc(title)}</h2><p>${text}</p><div class="actions"><button class="btn" id="cNo">Cancel</button><button class="btn danger" id="cOk">${esc(okLabel || 'OK')}</button></div>`);
@@ -996,7 +1036,7 @@ const SET_RENDER = {
       if (!document.body.contains($('#devList', m))) { clearInterval(live); return; }
       try { const n = await api.get('/api/auth/devices'); n.devices.forEach(x => { const el = $(`[data-seen="${CSS.escape(x.id)}"]`, m); if (el) el.innerHTML = line(x); }); } catch { }
     }, 15000);
-    $('#sLockNow', m).onclick = () => $('#lockBtn').click();
+    $('#sLockNow', m).onclick = () => lockNow();
     if ($('#sRemember', m)) $('#sRemember', m).onchange = async () => {
       const r = await api.post('/api/auth/remember', { days: +$('#sRemember', m).value });
       toast(r.ok ? (+$('#sRemember', m).value ? 'Remember this device: ' + $('#sRemember', m).selectedOptions[0].textContent : 'Remember this device is off') : 'Could not save');
@@ -1112,6 +1152,8 @@ const SET_RENDER = {
       <p class="small" style="margin-top:14px">Addons can see your whole library and run inside BooruWare. Only use addons you made yourself or trust.${d.local ? '' : ' Addons can only be switched on or off on the PC.'}</p>`);
     $$('[data-addon]', m).forEach(sw => sw.onclick = async () => {
       const on = !sw.classList.contains('on');
+      const veto = !on && ADDON_VETO[sw.dataset.addon];
+      if (veto) { let why = ''; try { why = await veto(); } catch { } if (why) { toast(why); return; } }
       sw.classList.toggle('on', on);
       await api.post('/api/addons', { id: sw.dataset.addon, enabled: on });
       toast(on ? 'Addon on. Reloading…' : 'Addon off. Reloading…');
@@ -1509,7 +1551,12 @@ function showViewerItem() {
   media.classList.remove('zoom');
   ZOOM.img = null; ZOOM.ptrs.clear();
   const url = fileUrl(it);
-  if (it.type === 'video') {
+  const gate = gated(it);
+  if (gate) {
+    // an addon (e.g. Paywall) keeps this post closed: it shows what to do instead
+    media.innerHTML = `<div class="gate-view"><img class="gate-bg" src="${thumbUrl(it)}" alt=""><div class="gate-box"></div></div>`;
+    try { gate.viewer(itemView(it), $('.gate-box', media), () => showViewerItem()); } catch (e) { console.error(e); }
+  } else if (it.type === 'video') {
     media.innerHTML = `<video src="${url}" controls autoplay loop playsinline></video>`;
     const v = $('video', media);
     v.volume = prefs().volume ?? 0.8;
@@ -1522,13 +1569,14 @@ function showViewerItem() {
     img.onerror = () => media.innerHTML = '<div class="v-missing">This file could not be loaded (moved or deleted?).</div>';
   }
   // preload neighbours
-  [1, -1].forEach(d => { const o = S.items[S.results[S.viewer + d]]; if (o && o.type !== 'video') { const i = new Image(); i.src = fileUrl(o); } });
+  [1, -1].forEach(d => { const o = S.items[S.results[S.viewer + d]]; if (o && o.type !== 'video' && !gated(o)) { const i = new Image(); i.src = fileUrl(o); } });
 
   $('#vCounter').textContent = `${fmt(S.viewer + 1)} / ${fmt(S.results.length)}`;
   $('.v-nav.prev').style.visibility = S.viewer > 0 ? '' : 'hidden';
   $('.v-nav.next').style.visibility = S.viewer < S.results.length - 1 ? '' : 'hidden';
   $('#vFav').classList.toggle('on', !!S.data.favorites[it.k]);
   $('#vPost').disabled = !it.post;
+  drawViewerActions(it);
 
   const added = it.added ? new Date(it.added).toLocaleString() : '—';
   $('#vInfo').innerHTML = `
@@ -1886,6 +1934,7 @@ function bind() {
       { label: 'Select', run: () => toggleSel(n, false) },
       S.local ? { label: 'Show in Explorer', run: () => api.post('/api/reveal', { r: it.r, p: it.p }) } : null,
       ...it.posts.filter(x => x.post).map(x => ({ label: 'Open post on ' + siteInfo(x.site).name, run: () => openPost(x) })),
+      ...(keys.length === 1 ? postActions(it).map(({ a, v }) => ({ label: esc(a.label), run: () => a.run(v, null) })) : []),
       S.local ? '-' : null,
       S.local ? { label: 'Delete file' + (keys.length > 1 ? 's' : '') + '…' + many, cls: 'danger', run: () => deleteKeys(keys) } : null,
     ].filter(Boolean));
@@ -1896,7 +1945,7 @@ function bind() {
     const tile = e.target.closest('.tile');
     if (!tile || tile.dataset.hov || prefs().noHoverVideo) return;
     const it = S.items[S.results[+tile.dataset.n]];
-    if (!it || it.type === 'image') return;
+    if (!it || it.type === 'image' || gated(it)) return;
     clearTimeout(hoverTimer);
     hoverTimer = setTimeout(() => {
       if (!tile.matches(':hover')) return;
@@ -2033,7 +2082,7 @@ function bind() {
 
   // lock (sign out this device)
   $('#supportBtn').onclick = openSupport;
-  $('#lockBtn').onclick = async () => { flushData(); try { await api.post('/api/auth/logout'); } catch { } toLogin(); };
+  $('#lockBtn').onclick = async () => { if (await confirmModal('Lock BooruWare?', 'You\'ll need your password to get back in on this device.', 'Lock')) lockNow(); };
 
   // phone: slide-out sidebar
   $('#menuBtn').onclick = () => document.body.classList.toggle('drawer');
@@ -2094,12 +2143,39 @@ function layoutAddonButtons() {
   more.classList.add('addon-more');
 }
 const ADDON_EVENTS = {};
+const ADDON_VETO = {};
+// post actions: an addon's button in the viewer and an entry in a post's right-click menu (never for closed posts)
+const POST_ACTIONS = [];
+function postActions(it) {
+  if (!it || gated(it)) return [];
+  const v = itemView(it);
+  return POST_ACTIONS.filter(a => { try { return !a.show || a.show(v); } catch { return false; } }).map(a => ({ a, v }));
+}
+function drawViewerActions(it) {
+  const box = $('#vAddonActions'); if (!box) return;
+  box.innerHTML = '';
+  postActions(it).forEach(({ a, v }) => {
+    const b = document.createElement('button');
+    b.className = 'v-btn'; b.title = a.title || a.label; b.innerHTML = a.icon || esc(a.label.slice(0, 1));
+    b.onclick = () => { try { a.run(v, b); } catch (e) { console.error(e); } };
+    box.appendChild(b);
+  });
+}
+// gates: an addon can keep posts closed (blurred in the grid, its own panel in the viewer)
+const GATES = [];
+function gated(it) { for (const g of GATES) { try { if (g.locked(it.k)) return g; } catch { } } return null; }
+function refreshGates() {
+  $$('#grid .tile').forEach(t => { const it = S.items[S.results[+t.dataset.n]]; if (it) t.classList.toggle('gated', !!gated(it)); });
+  if (S.viewer >= 0) showViewerItem();
+}
 function emit(ev, ...args) { (ADDON_EVENTS[ev] || []).forEach(fn => { try { fn(...args); } catch (e) { console.error(e); } }); }
 function itemView(it) {
   return { key: it.k, file: it.file, type: it.type, ext: it.ext, site: it.site, sites: it.sites.slice(), rating: it.rating, tags: it.tags.slice(),
            url: fileUrl(it), thumb: thumbUrl(it), preview: it.type === 'image' ? previewUrl(it) : fileUrl(it),
            // a smaller copy for things that don't fill the screen (popups): less memory
-           previewSmall: it.type === 'image' ? previewUrl(it) + '&s=' + (S.local && !(navigator.deviceMemory && navigator.deviceMemory <= 4) ? 1280 : 1024) : fileUrl(it), post: it.post };
+           previewSmall: it.type === 'image' ? previewUrl(it) + '&s=' + (S.local && !(navigator.deviceMemory && navigator.deviceMemory <= 4) ? 1280 : 1024) : fileUrl(it), post: it.post,
+           // where it came from on the web: per site, the post page and the file's own address (when the download saved it)
+           links: it.posts.map(x => ({ site: x.site, post: x.post || '', source: x.source || '', fileurl: x.fileurl || '' })) };
 }
 // BB.addon('my-addon', api => { ... }) is how an addon starts
 window.BB = {
@@ -2110,6 +2186,8 @@ window.BB = {
       local: S.local,
       esc, toast, nice,
       modal: html => modal(html), closeModal, onModalCancel: fn => { modalCancel = fn; },
+      // closes the post viewer (e.g. a Cancel button in a gate's panel)
+      closeViewer: () => { if (S.viewer >= 0) closeViewer(); },
       siteInfo: x => Object.assign({}, siteInfo(x)),
       sites: () => S.allSites.map(x => ({ site: x, name: siteInfo(x).name, count: S.items.filter(it => it.sites.includes(x)).length })),
       folders: () => S.data.folders.map(f => ({ id: f.id, name: f.name, parent: f.parent || null, count: f.items.filter(k => S.byKey.has(k)).length,
@@ -2124,7 +2202,8 @@ window.BB = {
           ids.forEach(id => searchCore('folder:' + id, opt.query || '', opt.sites || null, opt.allRatings).res.forEach(i => set.add(i)));
           idx = Array.from(set);
         } else idx = searchCore(opt.scope || 'all', opt.query || '', opt.sites || null, opt.allRatings).res;
-        return idx.map(i => itemView(S.items[i]));
+        // posts another addon keeps closed (Paywall) aren't handed out
+        return idx.filter(i => !GATES.length || !gated(S.items[i])).map(i => itemView(S.items[i]));
       },
       data: {
         get: () => api_get(`/api/addon/data?id=${enc(id)}`),
@@ -2157,6 +2236,25 @@ window.BB = {
         if (on) { $$('#vMedia video').forEach(v => v.pause()); closeMenu(); }
       },
       tagSuggest: inp => attachSuggest(inp),
+      // keeps posts closed: locked(key) -> true/false; viewer(post, box, redraw) fills the viewer's panel for a closed post
+      addGate(g) { GATES.push(g); refreshGates(); },
+      refreshGates: () => refreshGates(),
+      // shows a post's thumbnail again (after it changed, e.g. once Censor has checked it)
+      refreshThumb(k) {
+        $$('#grid .tile').forEach(t => { const it = S.items[S.results[+t.dataset.n]]; if (it && it.k === k) { const img = $('img', t); if (img) img.src = thumbUrl(it) + '&t=' + Date.now(); } });
+        if (S.viewer >= 0) { const it = S.items[S.results[S.viewer]]; if (it && it.k === k) showViewerItem(); }
+      },
+      // the posts on screen right now (keys), e.g. to check those first
+      visibleKeys() {
+        const h = innerHeight, out = [];
+        $$('#grid .tile').forEach(t => { const r = t.getBoundingClientRect(); if (r.bottom > -200 && r.top < h + 400) { const it = S.items[S.results[+t.dataset.n]]; if (it) out.push(it.k); } });
+        if (S.viewer >= 0) { const it = S.items[S.results[S.viewer]]; if (it) out.unshift(it.k); }
+        return out;
+      },
+      // a button for a post: in the viewer and its right-click menu. o: { label, title, icon (svg), show(post) -> bool, run(post, buttonOrNull) }
+      addPostAction(o) { POST_ACTIONS.push(Object.assign({ id }, o)); if (S.viewer >= 0) drawViewerActions(S.items[S.results[S.viewer]]); },
+      // asked before this addon is switched off in Settings › Addons: return a message to keep it on, or '' to allow
+      vetoDisable(fn) { ADDON_VETO[id] = fn; },
       log: msg => clientLog('[' + id + '] ' + msg),
       // opens a web page in the normal browser (on the PC) or a new tab (other devices); false = it was blocked
       openUrl: url => openUrl(url),

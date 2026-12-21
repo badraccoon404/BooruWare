@@ -1,0 +1,9 @@
+{
+  "_help": "The credit packs shown in Paywall's Refill section. Each opens its own Throne gift page. usd = what it costs on Throne (credits are added for that amount). At most 8.",
+  "packs": [
+    { "credits": 100,  "usd": 1,  "url": "https://throne.com/badraccoon404/item/99a3e547-b725-4ac5-8feb-9b276144acb6" },
+    { "credits": 200,  "usd": 2,  "url": "https://throne.com/badraccoon404/item/5bbfa3f6-52d5-422e-8eb1-799267d4866f" },
+    { "credits": 500,  "usd": 5,  "url": "https://throne.com/badraccoon404/item/1362cfff-a214-4f87-bd36-f323231169ce" },
+    { "credits": 1000, "usd": 10, "url": "https://throne.com/badraccoon404/item/23ca7d82-1907-4017-8aed-08586cb0b8d4" }
+  ]
+}

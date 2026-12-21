@@ -1,0 +1,8 @@
+{
+  "name": "Paywall",
+  "version": "1.1",
+  "author": "Badraccoon404",
+  "description": "Optional paywall over your own library, as a game and a way to support Badraccoon404: posts are blurred until you unlock them with credits from credit packs on Throne. Easy and Hard modes. Turning it on is confirmed twice. Safeguards: a spending limit, and turning it off never needs money (wait 24 hours, or spend credits you have). Never touches your files or encryption.",
+  "script": "main.js",
+  "style": "style.css"
+}

@@ -315,6 +315,35 @@ public static class BBFetch
     }
     static void Note(string msg) { AddLog("[" + DateTime.Now.ToString("HH:mm:ss") + "] " + msg); }
 
+    // ---- for addons (Get Real): their own download, run like a normal one (progress, Stop, library updates)
+    public static string StartCustom(Action<BFState> work, int max, string target, string site)
+    {
+        lock (L)
+        {
+            if (Running) return "A download is already running. Wait for it to finish, or stop it first.";
+            if (BBVault.JobRunning) return "BooruWare is encrypting or decrypting your downloads. Wait until that has finished.";
+            var s = new BFState { Max = max, Status = "Starting..." };
+            st = s; jobKind = "download"; jobTarget = target; jobSite = site; lastSummary = ""; jobExpected = 0;
+            Action run = () => work(s);
+            jobThread = new Thread(() => Watch(run, s));
+            jobThread.IsBackground = true;
+            jobThread.Name = "BooruWare addon download";
+            jobThread.Start();
+        }
+        return "";
+    }
+    // a download folder by root number and collection folder name (made if needed); "" + error when it can't be used
+    public static string TargetFolder(int ri, string folder, out string error)
+    {
+        error = "";
+        string target = Target(ri, folder);
+        if (target == "") { error = folder != "" && !GoodFolderName(folder) ? "That folder name can't be used." : "Choose where to save the downloads."; return ""; }
+        try { Directory.CreateDirectory(target); }
+        catch (Exception e) { error = "Couldn't create the folder: " + e.Message; return ""; }
+        UseDefaultRoot();
+        return target;
+    }
+
     static string StartJob(BFJobSpec spec, int max, string kind, string target, string site)
     {
         return StartJobs(new List<BFJobSpec> { spec }, max, kind, target, site);

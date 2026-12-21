@@ -58,6 +58,7 @@ BooruWare has two parts. You switch between them at the top of the sidebar:
 - **Fast and light.** Several files download at once (you choose how many), while the next page is already being read. Rate limits are respected, and BooruWare slows down when a site asks.
 - **Your favorites** from any supported site, or every post from saved pages and lists of links.
 - **All tags saved with every file**, including tag types, plus **Repair tags** for older downloads.
+- **Related posts stay together** in random order: parent and child posts (and e621 pools) get one random spot, in post order.
 - **Blacklists**, ratings, file types, original quality or smaller versions.
 - **Built-in safety filter.** Content involving minors is always blocked and can't be turned off.
 
@@ -72,7 +73,7 @@ BooruWare has two parts. You switch between them at the top of the sidebar:
 **✨ And also**
 - **📱 Phone access** over your own home Wi-Fi, with a password, HTTPS and a QR code, in the browser or in the **[Android app](https://github.com/badraccoon404/BooruWare-Android/releases/latest)**. Phones can **only browse**, never download or delete.
 - **🎨 Themes:** Dark, Light, Same as device, and the site themes **Rule34**, **e621** and **Gelbooru**.
-- **🧩 Addons** such as **Goon Controller**, now with optional **subliminals** (spiral overlay and flashes).
+- **🧩 Addons** such as **Goon Controller**, now with optional **subliminals** (spiral overlay and flashes), and **Get Real** for Redgifs and Hypnotube.
 - **🪟 Its own window**, so no web browser is needed. It runs quietly in the tray.
 - **🔄 One-click updates**, a **quickstart guide** and a built-in **help and troubleshooting** page.
 
@@ -330,6 +331,32 @@ Keep your downloads private: in *Settings &rarr; Privacy & encryption* (on the P
 
 > [!NOTE]
 > After every **completed** session (the timer reaches zero and the goodbye has finished), Goon Controller opens my support page on Throne in your browser. It never opens when you end a session early or use panic. You can switch this off in the session window, under *Session*.
+
+**🎬 Get Real** (included) downloads free, public posts from **Redgifs** and **Hypnotube** into your library, with their tags, for your own personal use:
+
+- **Redgifs:** search, a creator, a niche, or **From Reddit / links**. Paste Redgifs links, `u/names` and `r/subreddits` from Reddit, and Get Real finds them on Redgifs, where most Reddit videos are hosted. Reddit itself isn't read. Tag and niche suggestions appear while you type, and posts keep their niches as **Niche** tags you can search in the library (`niche:name`).
+- **Hypnotube:** paste video links or list pages (channels, a creator's uploads, search results), or search.
+- **Civitai:** search by tag (with suggestions), a creator, or links to pictures, posts and models. The prompt becomes the tags.
+- **Pornhub:** search pictures (from albums) or GIFs, or paste albums, GIFs and profiles.
+- **EliteBabes** and **PMVHaven:** search, or paste galleries, videos and list pages.
+- **Wallhaven:** full-size wallpapers by tags, uploader or links (collections, tags, searches). NSFW needs your free Wallhaven API key.
+- **CtrlEm addon:** send a post to someone on CtrlEm as a popup, wallpaper, video overlay or live wallpaper, with your own CtrlEm API key. It sends the post's link on the site it came from (nothing is uploaded), and only reaches people who allow it.
+- **Skip tags:** your own blacklist per site (with `*` wildcards). Posts with those tags or words in their title are never downloaded.
+- Works with everything else: tags, search, the site filter, encryption and phone browsing. The creator becomes an artist tag.
+- Nothing behind a login, paywall or DRM. The safety filter applies, plus tags for real-life content made or shared without consent. Downloading only works on the PC.
+
+**🔲 Censor** (included, optional) covers nipples, penises and vulvas in pictures with **mosaic, blur or black bars**, your choice. BooruWare censors the pictures itself before showing them anywhere: thumbnails, the viewer, previews, Goon Controller and phones.
+
+- A detector made for drawn and anime art ([deepghs anime_censor_detection](https://huggingface.co/deepghs/anime_censor_detection)) checks each picture once on the PC, in the background. What's on screen goes first, and pictures not checked yet can stay blurred until they are.
+- Choose what to cover, the sensitivity and an extra margin. Videos and GIFs can be shown or blurred completely.
+- Setting it up downloads, once, the AI runtime (about 11 MB) and the detector (about 12 MB, or 45 MB for the more accurate one), shown before anything is downloaded.
+
+**🔒 Paywall** (included, optional) is a self-chosen paywall over your own library, as a little game and a way to support me. Pick **Easy** or **Hard** mode and confirm twice, and every post is blurred until you unlock it with credits. Both modes start with 200 credits; more come from credit packs (100, 200, 500 or 1000 credits) on [Throne](https://throne.com/badraccoon404).
+
+- **Easy:** 5 credits per post, 50 credits to turn it off early, up to $20 per 14 days. **Hard:** 10 credits per post, 100 credits to turn it off early, up to $10 per 14 days.
+- **Safeguards:** the spending limit, and turning it off never costs money. Wait 24 hours for free, or spend credits you already have to switch it off at once.
+- It only hides posts inside BooruWare. Your files, folders and encryption are never touched.
+- **Voice lines (coming soon):** packs in `data\addons\paywall\Voices\<pack name>\`, with files named by when they play: `on`, `off`, `unlock`, `refill`, `empty` (just ran out) and `broke` (tried to unlock without enough credits).
 
 ---
 

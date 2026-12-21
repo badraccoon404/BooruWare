@@ -12,8 +12,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("BooruWare")]
 [assembly: AssemblyCompany("Badraccoon404")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Badraccoon404")]
-[assembly: AssemblyVersion("1.1.0.0")]
-[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyFileVersion("1.2.0.0")]
 
 static class BooruWareStarter
 {

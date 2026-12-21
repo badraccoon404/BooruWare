@@ -39,7 +39,7 @@ try {
 
 # which engine this copy has (also decides when it must be built again)
 $EngineDir = Join-Path $AppDir 'engine'
-$sources = @('BooruEngine.cs', 'Fetcher.cs', 'FetchJob.cs', 'FetchEngine.cs', 'Vault.cs', 'Native.cs') | ForEach-Object { Join-Path $EngineDir $_ }
+$sources = @('BooruEngine.cs', 'Fetcher.cs', 'FetchJob.cs', 'FetchEngine.cs', 'GetReal.cs', 'GetRealSites.cs', 'CtrlEm.cs', 'Censor.cs', 'Vault.cs', 'Native.cs') | ForEach-Object { Join-Path $EngineDir $_ }
 $sha = [Security.Cryptography.SHA1]::Create()
 $all = ($sources | ForEach-Object { [IO.File]::ReadAllText($_) }) -join "`n"
 $hash = ([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($all)))).Replace('-', '').Substring(0, 12)

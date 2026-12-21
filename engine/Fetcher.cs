@@ -35,6 +35,10 @@ public class BFPost
     public long Size;
     public bool NeedsDetail;
     public Dictionary<string, string> Categories;
+    // related posts: the parent post (0 = none) and, on e621, the pools (comics) it's in. RelKnown: the site said (so it's saved)
+    public long Parent;
+    public long[] Pools;
+    public bool RelKnown;
 }
 
 public class BFAccount
@@ -444,7 +448,8 @@ public class BFCore
                     Id = Long(Prop(p, "id")), Url = FixUrl(fu, site.Base), Md5 = Str(Prop(p, "md5")),
                     Ext = Ext(fu, Str(Prop(p, "file_ext"))), Rating = Rating(Str(Prop(p, "rating"))),
                     Tags = Split(Str(Prop(p, "tags"))), Size = Long(Prop(p, "file_size")),
-                    SampleUrl = smp != "" ? FixUrl(smp, site.Base) : null, Preview = FixUrl(Str(Prop(p, "preview_url")), site.Base)
+                    SampleUrl = smp != "" ? FixUrl(smp, site.Base) : null, Preview = FixUrl(Str(Prop(p, "preview_url")), site.Base),
+                    Parent = Long(Prop(p, "parent_id")), RelKnown = true
                 });
             }
             return result;
@@ -510,12 +515,15 @@ public class BFCore
                         foreach (var t in Split(Str(Prop(p, f[0])))) cat[t] = f[1];
                 }
                 if (!string.IsNullOrEmpty(smp) && smp == fu) smp = null;
+                long parent = site.Kind == "e621" ? Long(Prop(p, "relationships.parent_id")) : Long(Prop(p, "parent_id"));
+                long[] pools = site.Kind == "e621" ? Items(Prop(p, "pools")).Select(x => Long(x)).Where(x => x > 0).Distinct().ToArray() : null;
                 result.Add(new BFPost
                 {
                     Id = Long(Prop(p, "id")), Url = FixUrl(fu, site.Base), Md5 = md5 ?? "", Ext = Ext(fu, ext),
                     Rating = Rating(Str(Prop(p, "rating"))), Tags = tags.ToArray(), Size = size,
                     SampleUrl = string.IsNullOrEmpty(smp) ? null : FixUrl(smp, site.Base), Categories = cat,
-                    Preview = string.IsNullOrEmpty(prev) ? null : FixUrl(prev, site.Base)
+                    Preview = string.IsNullOrEmpty(prev) ? null : FixUrl(prev, site.Base),
+                    Parent = parent, Pools = pools != null && pools.Length > 0 ? pools : null, RelKnown = true
                 });
             }
             return result;
@@ -554,7 +562,8 @@ public class BFCore
             {
                 Id = Long(id), Url = FixUrl(fu, site.Base), Md5 = md5, Ext = Ext(fu, ""), Rating = Rating(Str(Prop(p, "rating"))),
                 Tags = Split(Str(Prop(p, "tags"))), Size = Long(Prop(p, "file_size")), SampleUrl = smp != "" ? FixUrl(smp, site.Base) : null,
-                Preview = FixUrl(Str(Prop(p, "preview_url")) != "" ? Str(Prop(p, "preview_url")) : smp, site.Base)
+                Preview = FixUrl(Str(Prop(p, "preview_url")) != "" ? Str(Prop(p, "preview_url")) : smp, site.Base),
+                Parent = Long(Prop(p, "parent_id")), RelKnown = true
             });
         }
         return result;

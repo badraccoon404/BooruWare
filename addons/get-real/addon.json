@@ -1,0 +1,8 @@
+{
+  "name": "Get Real",
+  "version": "1.1",
+  "author": "Badraccoon404",
+  "description": "Downloads free, public posts from Redgifs (search, creators, niches, or Reddit links and names), Civitai (tags, creators, models), Pornhub (pictures from albums, and GIFs), Hypnotube, EliteBabes and PMVHaven into your BooruWare download folders, with their tags, for your own personal use. Nothing behind a login, paywall or DRM. Downloading only works on the PC.",
+  "script": "main.js",
+  "style": "style.css"
+}

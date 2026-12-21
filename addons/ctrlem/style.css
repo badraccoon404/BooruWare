@@ -1,0 +1,79 @@
+/* CtrlEm - addon for BooruWare. Copyright (c) 2026 Badraccoon404. All rights reserved. */
+.ce-head { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+.ce-head h2 { margin: 0 0 2px !important; }
+.ce-ico { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
+.ce-ico svg { width: 24px; height: 24px; }
+.ce-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+.ce-lbl { min-width: 70px; color: var(--muted); font-size: 13px; }
+.ce-sec { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 8px; }
+.ce-sec h3 { margin: 4px 0 6px; font-size: 14px; }
+#modal .ce input:not([type=checkbox]), #modal .ce select {
+  height: 38px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); padding: 0 12px; outline: none; font: inherit; }
+#modal .ce input:focus, #modal .ce select:focus { border-color: var(--focus-line); }
+#modal .ce .ce-wide { flex: 1; min-width: 200px; }
+.ce-list { display: flex; flex-direction: column; gap: 4px; max-height: 260px; overflow: auto; }
+.ce-person { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 10px; background: var(--panel2); border: 1px solid transparent; cursor: pointer; }
+.ce-person.on { border-color: var(--accent); }
+.ce-person .ce-name { font-weight: 600; color: var(--strong); }
+.ce-person .ce-code { color: var(--muted); font-size: 12px; font-family: Consolas, "Cascadia Mono", monospace; }
+.ce-person .grow { flex: 1; }
+.ce-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; opacity: .5; }
+.ce-dot.online { background: #22c55e; opacity: 1; }
+.ce-x { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 15px; padding: 2px 6px; border-radius: 6px; }
+.ce-x:hover { color: var(--danger-text); }
+.ce-about { font-size: 12.5px; color: var(--muted); background: var(--panel2); border-radius: 10px; padding: 8px 10px; margin: 6px 0; white-space: pre-wrap; word-break: break-word; }
+.ce-about b { color: var(--text); }
+.ce-cmds { display: flex; gap: 6px; flex-wrap: wrap; }
+.ce-cmds button.off { opacity: .45; }
+.ce-preview { display: flex; gap: 12px; align-items: center; margin-bottom: 6px; }
+.ce-preview img { width: 64px; height: 64px; object-fit: cover; border-radius: 9px; background: var(--panel2); flex: none; }
+.ce-link { font-size: 12px; color: var(--muted); word-break: break-all; }
+.ce-msg { min-height: 18px; margin-top: 10px; font-size: 13px; color: var(--danger-text); }
+.ce-msg.ok { color: var(--ok-text, #22c55e); }
+#modal .ce .ce-small { padding: 4px 12px; font-size: 12.5px; }
+.ce-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+#modal .ce .ce-chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel2); color: var(--muted); cursor: pointer; font: inherit; font-size: 13px; }
+#modal .ce .ce-chip span { font-size: 11.5px; opacity: .7; }
+#modal .ce .ce-chip.on { border-color: var(--accent); color: var(--strong); background: var(--accent-soft); }
+#modal .ce .ce-num { width: 76px; }
+.ce-hint { margin: 10px 0; }
+.ce-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; max-height: 420px; overflow: auto; padding: 2px; user-select: none; }
+.ce-tile { position: relative; aspect-ratio: 1; border-radius: 9px; overflow: hidden; background: var(--panel2); cursor: pointer; border: 2px solid transparent; }
+.ce-tile:hover { border-color: var(--accent); }
+.ce-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .15s, opacity .15s; }
+.ce-type { position: absolute; left: 5px; top: 5px; font-size: 10px; font-weight: 700; padding: 2px 5px; border-radius: 5px; background: rgba(0,0,0,.65); color: #fff; }
+.ce-job { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; background: var(--panel2); }
+.ce-jobline { font-size: 13px; margin-bottom: 6px; }
+.ce-bar { height: 6px; border-radius: 3px; background: var(--panel3); overflow: hidden; }
+.ce-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-end, #ff7a7a)); transition: width .3s; }
+.ce-note { margin-top: 6px; color: var(--danger-text); }
+.ce-check { display: none; position: absolute; right: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; place-items: center; background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
+.ce-tile.on { border-color: var(--accent); }
+.ce-tile.on .ce-check { display: grid; }
+.ce-tile.on img { filter: brightness(.85); }
+/* who to send to */
+.ce-row.ce-top { align-items: flex-start; }
+.ce-row.ce-top .ce-lbl { padding-top: 7px; }
+.ce-who { flex: 1; min-width: 0; }
+#modal .ce .ce-chip.ce-add { border-style: dashed; color: var(--accent); }
+#modal .ce .ce-chip.ce-clear { color: var(--danger-text); }
+.ce-addbox { margin-top: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 4px 10px 10px; }
+.ce-addbox .ce-list { max-height: 220px; }
+.ce-bad { color: var(--danger-text); }
+/* the tabs: each shows its progress, and glows while it's sending */
+.ce-tabs button { position: relative; }
+.ce-badge { margin-left: 6px; font-size: 11px; opacity: .8; }
+.ce-badge:empty { display: none; }
+#modal .ce .ce-tabs button.busy { color: var(--strong); box-shadow: 0 0 0 1px var(--accent), 0 0 14px var(--accent-soft); animation: cePulse 1.6s ease-in-out infinite; }
+@keyframes cePulse { 50% { box-shadow: 0 0 0 1px var(--accent), 0 0 22px var(--accent); } }
+.ce-bar.run i { background-size: 200% 100%; animation: ceSlide 1.4s linear infinite; background-image: linear-gradient(90deg, var(--accent), var(--accent-end, #ff7a7a), var(--accent)); }
+@keyframes ceSlide { to { background-position: -200% 0; } }
+/* the status in the corner while sending in the background */
+#ceFloat { position: fixed; right: 18px; bottom: 18px; z-index: 60; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px;
+  border-radius: 14px; border: 1px solid var(--accent); background: var(--panel); color: var(--text); font: inherit; font-size: 13px; cursor: pointer;
+  box-shadow: 0 0 18px var(--accent-soft), 0 10px 30px var(--shadow); animation: cePulse 1.6s ease-in-out infinite; }
+#ceFloat.done { animation: none; border-color: var(--line); box-shadow: 0 10px 30px var(--shadow); }
+.ce-float-ico { width: 22px; height: 22px; color: var(--accent); display: grid; }
+.ce-float-ico svg { width: 22px; height: 22px; }
+.ce-float-job b { color: var(--strong); font-weight: 600; }
+@media (max-width: 760px) { #ceFloat { right: 10px; bottom: 10px; } }

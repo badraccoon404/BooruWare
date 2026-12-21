@@ -268,7 +268,7 @@ public static class BBFolderPicker
 // ------------------------------------------------------------------ updates (from GitHub)
 public static class BBUpdate
 {
-    public const string AppVersion = "1.1";
+    public const string AppVersion = "1.2";
     public const string Repo = "badraccoon404/BooruWare";      // GitHub repository that holds the releases
     public const string SupportUrl = "https://throne.com/badraccoon404";
     public static string AppDir;
@@ -1050,7 +1050,7 @@ public static class BBLibrary
     static readonly Regex rxFile = new Regex(@"""file""\s*:\s*""((?:[^""\\]|\\.)*)""", RegexOptions.Compiled);
     static readonly Regex rxMd5 = new Regex(@"""md5""\s*:\s*""([0-9a-fA-F]{32})""", RegexOptions.Compiled);
     static readonly Regex rxSite = new Regex(@"""site""\s*:\s*""([A-Za-z0-9_\-\.]+)""", RegexOptions.Compiled);
-    static readonly Regex rxId = new Regex(@"""id""\s*:\s*""?([0-9]+)", RegexOptions.Compiled);
+    static readonly Regex rxId = new Regex(@"""id""\s*:\s*""?([A-Za-z0-9_\-]+)", RegexOptions.Compiled);     // numbers (boorus) or words (Redgifs)
     static readonly Regex rxBad = new Regex(@"[^a-z0-9_\-]", RegexOptions.Compiled);
     static readonly Regex rxName = new Regex(@"^([A-Za-z0-9\.]+)_(\d+)$", RegexOptions.Compiled);
     public static readonly HashSet<string> MediaExts = new HashSet<string>(StringComparer.OrdinalIgnoreCase) {
@@ -1338,6 +1338,7 @@ public static class BBLibrary
             stamp = Stamp();
             BBLog.Write("Library scanned: " + count + " files in " + sw.ElapsedMilliseconds + " ms" + (BBVault.Enabled ? (BBVault.Unlocked ? " (encrypted)" : " (encrypted, locked until sign-in)") : ""));
             if (!(BBVault.Enabled && !BBVault.Unlocked)) BBThumbs.QueueAll(jobs);
+            try { BBCensor.SetLibrary(jobs); } catch { }
             if (BBVault.Enabled && BBVault.Unlocked) BBVault.SaveNames(encSeen);
         }
     }
@@ -1996,6 +1997,7 @@ public static class BBServer
         BBAddons.Dir = Path.Combine(appDir, "addons");
         BBAddons.DataDir = Path.Combine(DataDir, "addons");
         BBAddons.StateFile = Path.Combine(DataDir, "addons.json");
+        BBCensor.Dir = BBAddons.UserDir(BBCensor.Id);
         Directory.CreateDirectory(BBAddons.DataDir);
         BBAddons.Load();
         userDataFile = Path.Combine(DataDir, "library.json");
@@ -2196,6 +2198,7 @@ public static class BBServer
             case ".tif": case ".tiff": return "image/tiff";
             case ".mp4": case ".m4v": return "video/mp4";
             case ".webm": return "video/webm";
+            case ".wasm": return "application/wasm";
             case ".mov": return "video/quicktime";
             case ".mkv": return "video/x-matroska";
             case ".avi": return "video/x-msvideo";
@@ -2211,6 +2214,14 @@ public static class BBServer
         }
     }
 
+    // the file's own (readable) path, as the library knows it, without looking up its locked name
+    static string PlainMedia(string r, string p)
+    {
+        int ri;
+        string[] all = BBSettings.AllRoots;
+        if (!int.TryParse(r, out ri) || ri < 0 || ri >= all.Length || string.IsNullOrEmpty(p)) return "";
+        try { return Path.GetFullPath(Path.Combine(Path.GetFullPath(all[ri]).TrimEnd('\\') + "\\", p)); } catch { return ""; }
+    }
     static string ResolveMedia(string r, string p)
     {
         int ri;
@@ -2401,6 +2412,22 @@ public static class BBServer
             return;
         }
 
+        // the Censor addon (checking pictures and setting it up only works on the PC; the status everywhere)
+        if (p.StartsWith("/api/censor/")) { BBCensor.Route(q, r); return; }
+        // the Get Real addon's downloads: also only on the PC itself
+        if (p.StartsWith("/api/getreal/"))
+        {
+            if (!q.Local) { r.Json(403, "{\"error\":\"Downloading only works on the PC itself.\"}"); return; }
+            BBGetReal.Route(q, r);
+            return;
+        }
+        // the CtrlEm addon: sending posts to people on CtrlEm (the API key never leaves the PC; only on the PC itself)
+        if (p.StartsWith("/api/ctrlem/"))
+        {
+            if (!q.Local) { r.Json(403, "{\"error\":\"Sending to CtrlEm only works on the PC itself.\"}"); return; }
+            BBCtrlEm.Route(q, r);
+            return;
+        }
         // downloading, accounts and importing: only on the PC itself, never from phones or other devices
         if (p.StartsWith("/api/fetch/"))
         {
@@ -2593,9 +2620,14 @@ public static class BBServer
                 return;
 
             case "/api/library":
-                if (BBLibrary.Json == null) BBLibrary.Build();
-                r.Json(BBLibrary.Json);
-                return;
+                {
+                    if (BBLibrary.Json == null) BBLibrary.Build();
+                    // while the Censor addon is on, picture addresses get a version, so no uncensored copy the browser kept is shown
+                    string mv = BBCensor.MediaVer;
+                    string lj = BBLibrary.Json;
+                    r.Json(mv != "" && lj.StartsWith("{") ? "{\"mediaVer\":" + BBJson.Esc(mv) + "," + lj.Substring(1) : lj);
+                    return;
+                }
             case "/api/rescan":
                 if (!post) break;
                 BBLibrary.Build(); r.Json("{\"ok\":true}"); return;
@@ -2811,6 +2843,7 @@ public static class BBServer
                 {
                     string full = ResolveMedia(q.Query("r"), q.Query("p"));
                     if (full == null) { r.Text(404, "not found"); return; }
+                    if (BBCensor.Active) { byte[] cz = BBCensor.ForFile(PlainMedia(q.Query("r"), q.Query("p")), full, 0); if (cz != null) { r.Bytes(200, "image/jpeg", cz, "no-store"); return; } }
                     r.File(full, Mime(q.Query("p")), "private, max-age=3600");
                     return;
                 }
@@ -2821,6 +2854,7 @@ public static class BBServer
                     string full = ResolveMedia(q.Query("r"), q.Query("p"));
                     if (full == null) { r.Text(404, "not found"); return; }
                     int pvMax = q.Query("s") == "1280" ? 1280 : q.Query("s") == "1024" ? 1024 : 2048;
+                    if (BBCensor.Active) { byte[] cz = BBCensor.ForFile(PlainMedia(q.Query("r"), q.Query("p")), full, pvMax); if (cz != null) { r.Bytes(200, "image/jpeg", cz, "no-store"); return; } }
                     string pv = BBThumbMaker.Preview(k, full, pvMax);
                     if (pv != null) r.File(pv, "image/jpeg", "private, max-age=86400");
                     else r.File(full, Mime(q.Query("p")), "private, max-age=3600");
@@ -2859,6 +2893,7 @@ public static class BBServer
                         string full = ResolveMedia(q.Query("r"), q.Query("p"));
                         if (full == null || !BBThumbs.MakeNow(k, full)) { r.Text(404, "no thumbnail"); return; }
                     }
+                    if (BBCensor.Active) { byte[] cz = BBCensor.ForThumb(k, tp); if (cz != null) { r.Bytes(200, "image/jpeg", cz, "no-store"); return; } }
                     r.File(tp, "image/jpeg", "private, max-age=604800");
                     return;
                 }

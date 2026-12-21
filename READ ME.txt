@@ -1,4 +1,4 @@
-BooruWare v1.1  (BooruBrowser + BooruFetcher in one program)
+BooruWare v1.2  (BooruBrowser + BooruFetcher in one program)
 Copyright (c) 2026 Badraccoon404 (badraccoon404@gmail.com). All rights reserved.
 
 WHAT IS BOORUWARE
@@ -58,7 +58,10 @@ DOWNLOADING (PC only)
   - "Estimate size" tells how many new files and how much space first.
   - Several files download at the same time (Options > Files at once, 3 by
     default), while the next page of results is already being read.
-  - "Repair tags" fills in missing tags and tag types for older downloads.
+  - "Repair tags" fills in missing tags and tag types for older downloads,
+    and which posts are related (parent / child posts, e621 pools).
+  - Random order keeps related posts together: a parent and its children
+    (or a comic's pages) get one random spot, in order.
   - "My favorites" gets your favorites (add your username or user ID in
     Settings > Site accounts). For Rule34 and Gelbooru use "Saved pages /
     links" with the browser helper.
@@ -160,6 +163,62 @@ ADDONS (Settings > Addons)
   few built-in words are used. Don't use subliminals if you have epilepsy or
   have ever had a seizure from flashing lights. Flashes never come faster
   than 2 per second.
+
+  Get Real: press the play button in the top bar (PC only). Downloads free,
+  public posts from Redgifs and Hypnotube, for your own personal use, into a
+  folder in your download folders, with their tags (the creator becomes an
+  artist tag), so they show up in the library like everything else.
+  - Redgifs: search, a creator, a niche, or "From Reddit / links": paste
+    Redgifs links, u/names and r/subreddits from Reddit, and BooruWare finds
+    them on Redgifs (Reddit itself isn't read). Suggestions for tags and
+    niches appear while typing. Redgifs posts keep their niches as "Niche"
+    tags: search them in the library, also with niche:name.
+  - Civitai: search by tag (with suggestions), a creator, or links to
+    pictures, posts and models. AI-made: the prompt becomes the tags.
+  - Pornhub: search pictures (from albums) or GIFs, or paste albums, GIFs and
+    profiles. Where Pornhub asks for age verification, it won't work.
+  - EliteBabes: search, or paste galleries and model pages.
+  - PMVHaven: search, or paste video links and list pages.
+  - Hypnotube: paste video links or list pages (a channel, a creator's
+    uploads, search results), or search. If Hypnotube blocks BooruWare
+    (protection against automated visits), wait and try fewer links.
+  Wallhaven: wallpapers by tags, uploader or links. NSFW needs your free
+  Wallhaven API key (Wallhaven > Settings > Account), saved encrypted.
+  CtrlEm addon: sends a post to someone on CtrlEm (popup, wallpaper, video
+  overlay, live wallpaper) with your CtrlEm API key, kept encrypted on the PC.
+  Uses the post's link on its site; only people who allow API commands get it.
+  Skip tags: each site has its own list of tags you never want (commas
+  between them, * for any letters); those posts aren't downloaded.
+  Nothing behind a login, paywall or DRM. The safety filter applies, plus
+  tags for real-life content made or shared without consent (leaks, hidden
+  cameras and the like). It shares the downloader with the Download page, so
+  only one download runs at a time.
+
+  Paywall (optional, off until you set it up): a self-chosen paywall over your
+  own library, as a game and a way to support me. Press the lock button in the
+  top bar, pick Easy or Hard mode, and confirm twice. Every post is then
+  blurred until you unlock it with credits (unlocked posts stay unlocked).
+  Easy: 5 credits per post, 50 to turn it off early, up to $20 per 14 days.
+  Hard: 10 credits per post, 100 to turn it off early, up to $10 per 14 days.
+  Both start with 200 credits. More come from credit packs on Throne (100,
+  200, 500 or 1000 credits). Turning it off never needs money: wait 24 hours
+  (free), or spend credits you have. It never touches your files or
+  encryption.
+  Censor: covers nipples, penises and vulvas in pictures with mosaic, blur or
+  black bars (your choice, and which of them), everywhere in BooruWare:
+  thumbnails, the viewer, previews, Goon Controller and phones. A detector
+  made for drawn and anime art checks each picture once, on the PC, in the
+  background while BooruWare's window is open (what's on screen first).
+  Pictures not checked yet can be blurred until they are. Videos and GIFs
+  can be shown or blurred completely. Setting it up downloads, once, the AI
+  runtime (about 11 MB) and the detector (about 12 MB fast, or 45 MB more
+  accurate) into data\addons\censor. Real photos are recognised less well.
+
+  Voice lines: one folder per pack in data\addons\paywall\Voices. A file's
+  name says when it plays: on, off, unlock, refill, empty (just ran out) and
+  broke (tried to unlock without enough credits), e.g. "unlock 1.mp3". With
+  several, one is picked at random; files right in the Voices folder play
+  with every pack. Choose the pack and volume in the Paywall window.
 
 VIDEO THUMBNAILS
   If some videos get no thumbnail, put ffmpeg.exe (from ffmpeg.org) in the

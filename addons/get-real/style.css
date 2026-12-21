@@ -1,0 +1,42 @@
+/* Get Real - addon for BooruWare. Copyright (c) 2026 Badraccoon404. All rights reserved. */
+.gr-head { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+.gr-head h2 { margin: 0 0 2px !important; }
+.gr-ico { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
+.gr-ico svg { width: 24px; height: 24px; }
+.gr-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+.gr-sec { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 6px; }
+.gr-lbl { min-width: 78px; color: var(--muted); font-size: 13px; }
+.gr-root { max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gr-gap { flex: 1; }
+.gr-tip { margin: 8px 0 !important; color: var(--muted); }
+#modal .gr input:not([type=checkbox]), #modal .gr select, #modal .gr textarea {
+  height: 38px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); padding: 0 12px; outline: none; font: inherit; }
+#modal .gr input:focus, #modal .gr select:focus, #modal .gr textarea:focus { border-color: var(--focus-line); }
+#modal .gr .gr-wide { flex: 1; min-width: 220px; }
+#modal .gr #grFolder { flex: 1; min-width: 160px; }
+#modal .gr .gr-num { width: 90px; }
+#modal .gr textarea { width: 100%; height: auto; min-height: 110px; padding: 10px 12px; resize: vertical; font-family: Consolas, "Cascadia Mono", monospace; font-size: 12.5px; box-sizing: border-box; }
+#modal .gr label.check { margin: 0; }
+#modal .gr .small-seg button { padding: 5px 12px; font-size: 12.5px; }
+.gr-found { display: flex; flex-direction: column; gap: 2px; margin: 4px 0 8px; }
+#modal .gr .gr-hit { padding: 6px 10px; border-radius: 9px; background: var(--panel2); }
+#modal .gr .gr-hit.off { opacity: .55; }
+.gr-help summary { cursor: pointer; color: var(--accent); margin: 4px 0; }
+.gr-run { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-top: 12px; background: var(--panel2); }
+.gr-status { font-weight: 600; color: var(--strong); margin-bottom: 4px; }
+.gr-log { max-height: 170px; overflow: auto; margin: 8px 0 0; font: 12px/1.45 Consolas, "Cascadia Mono", monospace; color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+.gr-msg { min-height: 18px; margin-top: 10px; font-size: 13px; color: var(--danger-text); }
+/* suggestions while typing */
+.gr-sugg { border: 1px solid var(--line); border-radius: 11px; background: var(--pop, var(--panel2)); max-height: 260px; overflow: auto; margin: -4px 0 8px; padding: 4px; }
+.gr-sugg.hidden { display: none; }
+.gr-sugg-head { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--faint); padding: 8px 10px 4px; font-weight: 600; }
+.gr-sugg-head .small { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.gr-sugg-it { display: flex; justify-content: space-between; gap: 10px; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.gr-sugg-it:hover, .gr-sugg-it.on { background: var(--accent-soft); color: var(--strong); }
+.gr-sugg-none { padding: 8px 10px; }
+/* six sites: the buttons wrap on narrow windows */
+#modal .gr #grSite { flex-wrap: wrap; }
+
+/* Skip tags */
+.gr-skip { margin-top: 4px; }
+.gr-skiphelp { flex-basis: 100%; margin-left: 88px; margin-top: -4px; color: var(--faint); }

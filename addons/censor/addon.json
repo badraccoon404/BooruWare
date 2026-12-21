@@ -1,0 +1,8 @@
+{
+  "name": "Censor",
+  "version": "1.0",
+  "author": "Badraccoon404",
+  "description": "Covers nipples, penises and vulvas in pictures with mosaic, blur or black bars (your choice), everywhere in BooruWare: thumbnails, the viewer, previews, Goon Controller and phones. A detector made for drawn and anime art checks each picture once on the PC. Needs a one-time download (about 23 or 56 MB), shown before anything is downloaded. Videos and GIFs can be blurred completely.",
+  "script": "main.js",
+  "style": "style.css"
+}
